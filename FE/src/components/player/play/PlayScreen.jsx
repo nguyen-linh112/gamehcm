@@ -1,15 +1,65 @@
+import { useCallback, useEffect } from 'react';
+import { App } from 'antd';
 import useCountdown from '../../../hooks/useCountdown.js';
+import useAntiLeave from '../../../hooks/useAntiLeave.js';
 import Rules from './Rules.jsx';
 import ChapterIntro from './ChapterIntro.jsx';
 import QuestionScreen from './QuestionScreen.jsx';
 import Review from './Review.jsx';
+import LeaveGate from './LeaveGate.jsx';
+import {
+  AccuseScreen,
+  LuckScreen,
+  PledgeScreen,
+  ReliefScreen,
+  RepentScreen,
+  SituationScreen,
+} from './actions/ChoiceScreens.jsx';
+import { FundScreen, LoanScreen, ShopScreen, StealScreen } from './actions/MoneyScreens.jsx';
+
+const ACTION_SCREENS = {
+  PLEDGE: PledgeScreen,
+  SITUATION: SituationScreen,
+  LUCK: LuckScreen,
+  FUND: FundScreen,
+  SHOP: ShopScreen,
+  RELIEF: ReliefScreen,
+  ACCUSE: AccuseScreen,
+  STEAL: StealScreen,
+  REPENT: RepentScreen,
+  LOAN: LoanScreen,
+};
 
 /** Chọn màn theo bước hiện tại của người chơi. */
 export default function PlayScreen({ me, status, send }) {
   const { play } = me;
+  const { message } = App.useApp();
   const ms = useCountdown(play, me.receivedAt);
   const next = () => send('/next', { stepIndex: play.stepIndex });
   const answer = (seq, key) => send('/answer', { seq, key });
+  const hint = (seq) => send('/hint', { seq });
+  const act = useCallback(
+    (payload) => send('/act', { stepIndex: play.stepIndex, step: play.step, ...payload }),
+    [send, play.stepIndex, play.step],
+  );
+
+  const mustStay = play.away.enabled && !play.ejected && play.step !== 'FINISHED';
+  const { needFullscreen, enter } = useAntiLeave({
+    active: mustStay && status === 'PLAYING',
+    violating: play.away.violating,
+    send,
+  });
+
+  // Thông báo riêng: bị cướp, được cứu trợ...
+  const noticeSeq = play.notice?.seq;
+  useEffect(() => {
+    if (!noticeSeq) return;
+    message.info(play.notice.text, 5);
+    navigator.vibrate?.(200);
+  }, [noticeSeq]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const turn = `${play.stepIndex}-${play.step}`;
+  const ActionScreen = ACTION_SCREENS[play.step];
 
   let body;
   if (status === 'ENDED') {
@@ -20,14 +70,23 @@ export default function PlayScreen({ me, status, send }) {
         <p>Xem bảng xếp hạng trên màn chiếu.</p>
       </section>
     );
+  } else if (play.ejected) {
+    body = (
+      <section className="stamp center">
+        <h2>Lượt chơi của bạn đã kết thúc</h2>
+        <p>Bạn đã rời màn chơi quá lâu. Hãy chờ người dẫn bấm Kết thúc.</p>
+      </section>
+    );
   } else if (play.step === 'RULES') {
     body = <Rules onNext={next} />;
   } else if (play.step === 'CHAPTER_INTRO') {
     body = <ChapterIntro play={play} ms={ms} onNext={next} />;
   } else if (play.step === 'QUESTIONS') {
-    body = <QuestionScreen play={play} ms={ms} onAnswer={answer} />;
+    body = <QuestionScreen play={play} ms={ms} onAnswer={answer} onHint={hint} />;
   } else if (play.step === 'REVIEW') {
     body = <Review play={play} ms={ms} onNext={next} />;
+  } else if (ActionScreen && play.action) {
+    body = <ActionScreen key={turn} data={play.action} ms={ms} turn={turn} submit={act} />;
   } else {
     body = (
       <section className="stamp center">
@@ -44,6 +103,7 @@ export default function PlayScreen({ me, status, send }) {
         <span className="player-name">
           {me.name}
           {me.teamName && <small>Đội {me.teamName}</small>}
+          {play.pledge && <small>Đã cam kết: {play.pledge.toLowerCase()}</small>}
         </span>
         <span className="player-chapter">{play.chapter > 0 && `Chặng ${play.chapter}`}</span>
         <span className="xu" key={play.xu}>
@@ -51,6 +111,15 @@ export default function PlayScreen({ me, status, send }) {
         </span>
       </header>
       {body}
+      {status === 'PLAYING' && mustStay && (
+        <LeaveGate
+          away={play.away}
+          serverNow={play.serverNow}
+          receivedAt={me.receivedAt}
+          needFullscreen={needFullscreen}
+          onEnter={enter}
+        />
+      )}
       {status === 'PAUSED' && (
         <div className="paused" role="alertdialog" aria-label="Tạm dừng">
           <h2>Tạm dừng</h2>

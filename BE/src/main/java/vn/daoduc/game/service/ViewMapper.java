@@ -7,6 +7,7 @@ import vn.daoduc.game.dto.PlayView;
 import vn.daoduc.game.dto.PrivateStateDto;
 import vn.daoduc.game.dto.PublicStateDto;
 import vn.daoduc.game.model.AnswerRecord;
+import vn.daoduc.game.model.AwayState;
 import vn.daoduc.game.model.Chapter;
 import vn.daoduc.game.model.LastResult;
 import vn.daoduc.game.model.Player;
@@ -30,12 +31,15 @@ public class ViewMapper {
     private final QuestionBank bank;
     private final Journey journey;
     private final GameScheduler clock;
+    private final ActionViewBuilder actions;
 
-    public ViewMapper(GameConfig config, QuestionBank bank, Journey journey, GameScheduler clock) {
+    public ViewMapper(GameConfig config, QuestionBank bank, Journey journey, GameScheduler clock,
+                      ActionViewBuilder actions) {
         this.config = config;
         this.bank = bank;
         this.journey = journey;
         this.clock = clock;
+        this.actions = actions;
     }
 
     public PublicStateDto toPublic(Room room) {
@@ -70,15 +74,17 @@ public class ViewMapper {
         Step step = journey.get(progress.stepIndex);
         Chapter chapter = step.chapter() == 0 ? null : bank.chapter(step.chapter());
         boolean paused = room.getStatus() == RoomStatus.PAUSED;
+        boolean playing = room.getStatus() == RoomStatus.PLAYING || paused;
+        boolean active = playing && !progress.ejected;
         LastResult last = progress.lastResult;
         return new PlayView(
                 progress.stepIndex,
-                step.type().name(),
+                progress.loanPending ? GameEngine.LOAN_STEP : step.type().name(),
                 step.chapter(),
                 bank.chapterCount(),
                 chapter == null ? null : chapter.title(),
                 chapter == null ? null : chapter.intro(),
-                progress.xu,
+                progress.wallet.open(),
                 progress.correctInChapter,
                 config.correctNeeded(),
                 paused ? null : progress.deadline,
@@ -88,7 +94,14 @@ public class ViewMapper {
                 progress.locked,
                 last == null ? null
                         : new PlayView.LastResultView(last.seq(), last.correct(), last.timedOut(), last.gained()),
-                step.type() == StepType.REVIEW ? toReview(progress) : null);
+                step.type() == StepType.REVIEW && !progress.loanPending ? toReview(progress) : null,
+                active ? actions.build(room, player, step) : null,
+                progress.moral.pledge == null ? null : progress.moral.pledge.label(),
+                progress.notice == null ? null : new PlayView.Notice(progress.noticeSeq, progress.notice),
+                new PlayView.AwayView(config.antiLeave().enabled(),
+                        progress.away == AwayState.VIOLATING,
+                        progress.away == AwayState.VIOLATING && !paused ? progress.awayDeadline : null),
+                progress.ejected);
     }
 
     private PlayView.QuestionView toQuestion(PlayerProgress progress) {
@@ -97,10 +110,14 @@ public class ViewMapper {
         }
         List<PlayView.Option> options = new ArrayList<>();
         for (int i = 0; i < progress.optionOrder.size(); i++) {
+            if (progress.removedKeys.contains(DISPLAY_KEYS[i])) {
+                continue; // đã bị loại nhờ gợi ý
+            }
             String originalKey = progress.optionOrder.get(i);
             options.add(new PlayView.Option(DISPLAY_KEYS[i], progress.current.options().get(originalKey)));
         }
-        return new PlayView.QuestionView(progress.questionSeq, progress.current.text(), options);
+        return new PlayView.QuestionView(progress.questionSeq, progress.current.text(), options,
+                !progress.removedKeys.isEmpty(), config.hint().cost());
     }
 
     private List<PlayView.ReviewItem> toReview(PlayerProgress progress) {
@@ -129,7 +146,11 @@ public class ViewMapper {
                 elapsed,
                 room.getStatus() == RoomStatus.PLAYING,
                 room.getStatus() == RoomStatus.LOBBY ? List.of()
-                        : room.getPlayers().values().stream().map(this::toRow).toList());
+                        : room.getPlayers().values().stream().map(this::toRow).toList(),
+                room.getAnnouncements().stream()
+                        .skip(Math.max(0, room.getAnnouncements().size() - 6))
+                        .map(a -> new HostStateDto.News(a.seq(), a.text()))
+                        .toList());
     }
 
     private HostStateDto.Row toRow(Player player) {
@@ -142,7 +163,10 @@ public class ViewMapper {
                 step.type().name(),
                 progress.correctInChapter,
                 config.correctNeeded(),
-                progress.xu,
-                finished);
+                progress.wallet.open(),
+                finished,
+                progress.ejected,
+                config.shop().stream().map(GameConfig.ShopItem::id)
+                        .filter(progress.moral.items::contains).toList());
     }
 }

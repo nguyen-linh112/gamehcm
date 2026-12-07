@@ -1,8 +1,10 @@
 package vn.daoduc.game.model;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -20,6 +22,12 @@ public class Room {
     private Instant lastActivity = Instant.now();
     private int colorCounter = 0;
 
+    // Dòng thông báo công khai trên màn chiếu, mới nhất ở cuối
+    private final List<Announcement> announcements = new ArrayList<>();
+    private int announcementSeq;
+    // Chặng đã báo "có dấu hiệu thất thoát" (chỉ báo một lần mỗi chặng)
+    private final Set<Integer> leakReported = new HashSet<>();
+
     // Đồng hồ tổng của ván (epoch millis)
     public long startedAt;
     public long pausedAt;
@@ -29,6 +37,25 @@ public class Room {
     public Room(String code, String hostToken) {
         this.code = code;
         this.hostToken = hostToken;
+    }
+
+    public record Announcement(int seq, String text) {
+    }
+
+    public void announce(String text) {
+        announcements.add(new Announcement(++announcementSeq, text));
+        if (announcements.size() > 30) {
+            announcements.remove(0);
+        }
+    }
+
+    public List<Announcement> getAnnouncements() {
+        return announcements;
+    }
+
+    /** Trả về true ở lần đầu tiên của chặng đó. */
+    public boolean reportLeakOnce(int chapter) {
+        return leakReported.add(chapter);
     }
 
     public String getCode() {

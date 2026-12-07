@@ -7,6 +7,7 @@ import org.springframework.core.io.ClassPathResource;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Random;
 
 @Configuration
 public class GameConfigLoader {
@@ -16,5 +17,11 @@ public class GameConfigLoader {
         try (InputStream in = new ClassPathResource("game-config.json").getInputStream()) {
             return objectMapper.readValue(in, GameConfig.class);
         }
+    }
+
+    /** Nguồn ngẫu nhiên chung (trộn câu hỏi, vận may). Test truyền Random có hạt giống riêng. */
+    @Bean
+    public Random gameRandom() {
+        return new Random();
     }
 }

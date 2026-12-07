@@ -58,11 +58,12 @@ export default function useRoomSocket(code, token, { onError, onInvalid } = {}) 
     };
   }, [code, token]);
 
+  // quiet = true: gửi ngầm (báo rời màn hình), mất mạng thì không hiện lỗi
   const send = useCallback(
-    (path, payload) => {
+    (path, payload, quiet) => {
       const client = clientRef.current;
       if (!client?.connected) {
-        handlers.current.onError?.('Đang mất kết nối, thử lại sau.');
+        if (!quiet) handlers.current.onError?.('Đang mất kết nối, thử lại sau.');
         return;
       }
       client.publish({

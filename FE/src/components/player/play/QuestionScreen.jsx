@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Spin } from 'antd';
 import TimeBar from './TimeBar.jsx';
 
-export default function QuestionScreen({ play, ms, onAnswer }) {
+export default function QuestionScreen({ play, ms, onAnswer, onHint }) {
   const { question, locked, lastResult } = play;
   const [picked, setPicked] = useState(null);
 
@@ -66,6 +66,14 @@ export default function QuestionScreen({ play, ms, onAnswer }) {
           </button>
         ))}
       </div>
+      <button
+        type="button"
+        className="hint-button"
+        disabled={question.hintUsed || picked != null || ms === 0}
+        onClick={() => onHint(question.seq)}
+      >
+        {question.hintUsed ? 'Đã hỏi người quen' : `Hỏi người quen (${question.hintCost} Xu)`}
+      </button>
     </section>
   );
 }

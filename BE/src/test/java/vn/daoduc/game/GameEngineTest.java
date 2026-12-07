@@ -53,19 +53,18 @@ class GameEngineTest {
     }
 
     @Test
-    void playingAllFiveChaptersCorrectlyFinishesWith220Xu() {
+    void answeringEverythingCorrectlyGives220OpenXuFromQuestions() {
         game.next(an);
         for (int chapter = 1; chapter <= 5; chapter++) {
-            assertEquals("CHAPTER_INTRO", game.play(an).step());
-            game.next(an);
+            game.goTo(an, "QUESTIONS", chapter);
             for (int i = 0; i < 3; i++) {
                 game.answer(an, true);
             }
             assertEquals("REVIEW", game.play(an).step());
             assertEquals(3, game.play(an).review().size());
-            game.next(an);
         }
-        assertEquals("FINISHED", game.play(an).step());
+        game.goTo(an, "FINISHED", 0);
+        // 20 vốn + 5 chặng x (3 câu x 10 + 10)
         assertEquals(20 + 5 * (3 * 10 + 10), game.play(an).xu());
     }
 
@@ -125,6 +124,8 @@ class GameEngineTest {
             game.answer(an, true);
         }
         game.clock.advanceSeconds(20);
+        assertEquals("LUCK", game.play(an).step());
+        game.clock.advanceSeconds(15);
         assertEquals("CHAPTER_INTRO", game.play(an).step());
         assertEquals(2, game.play(an).chapter());
     }

@@ -3,6 +3,7 @@ package vn.daoduc.game.service;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import vn.daoduc.game.config.GameConfig;
+import vn.daoduc.game.dto.ActionRequest;
 import vn.daoduc.game.model.AnswerRecord;
 import vn.daoduc.game.model.LastResult;
 import vn.daoduc.game.model.Player;
@@ -17,15 +18,19 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * Bộ máy của ván chơi. Mỗi người đi theo tốc độ riêng, server giữ đồng hồ.
  * Mọi thay đổi đều nằm trong synchronized(room).
+ * Việc cộng trừ của từng cơ chế nằm ở MoralActions, chốt cuối chặng / cuối ván ở Settlement.
  */
 @Service
 public class GameEngine {
 
     private static final List<String> KEYS = List.of("A", "B", "C", "D");
+    /** Tên màn "ảo" khi phải vay ngân hàng trước khi vào màn thật. */
+    public static final String LOAN_STEP = "LOAN";
 
     private final RoomRegistry registry;
     private final StateBroadcaster broadcaster;
@@ -33,16 +38,24 @@ public class GameEngine {
     private final QuestionBank bank;
     private final Journey journey;
     private final GameConfig config;
-    private final Random random = new Random();
+    private final MoralActions moral;
+    private final Settlement settlement;
+    private final AntiLeave antiLeave;
+    private final Random random;
 
     public GameEngine(RoomRegistry registry, StateBroadcaster broadcaster, GameScheduler scheduler,
-                      QuestionBank bank, Journey journey, GameConfig config) {
+                      QuestionBank bank, Journey journey, GameConfig config, MoralActions moral,
+                      Settlement settlement, AntiLeave antiLeave, Random random) {
         this.registry = registry;
         this.broadcaster = broadcaster;
         this.scheduler = scheduler;
         this.bank = bank;
         this.journey = journey;
         this.config = config;
+        this.moral = moral;
+        this.settlement = settlement;
+        this.antiLeave = antiLeave;
+        this.random = random;
     }
 
     // ===== Người dẫn =====
@@ -60,7 +73,8 @@ public class GameEngine {
             room.setStatus(RoomStatus.PLAYING);
             room.startedAt = scheduler.now();
             for (Player player : room.getPlayers().values()) {
-                player.getProgress().xu = config.startingXu();
+                player.getProgress().wallet.reset(config.startingXu());
+                player.getProgress().moral.clear();
                 enterStep(room, player, 0);
             }
             room.touch();
@@ -82,8 +96,9 @@ public class GameEngine {
                 PlayerProgress progress = player.getProgress();
                 if (progress.deadline != null) {
                     progress.remainingWhenPaused = Math.max(0, progress.deadline - scheduler.now());
-                    stopTimer(progress, true);
+                    progress.stopStepTimer(true);
                 }
+                antiLeave.pause(progress);
             }
             room.touch();
             broadcaster.broadcast(room);
@@ -105,13 +120,14 @@ public class GameEngine {
                 } else {
                     drawIfWaiting(room, player);
                 }
+                antiLeave.resume(room, player);
             }
             room.touch();
             broadcaster.broadcast(room);
         }
     }
 
-    /** Kết thúc: dừng hết, ai đang dở giữ nguyên chỗ đang đứng. */
+    /** Kết thúc: dừng hết, ai đang dở giữ nguyên chỗ đang đứng, rồi chốt sổ. */
     public void end(String code, String token) {
         Room room = requireRoom(code);
         synchronized (room) {
@@ -125,10 +141,14 @@ public class GameEngine {
             room.setStatus(RoomStatus.ENDED);
             room.endedAt = scheduler.now();
             for (Player player : room.getPlayers().values()) {
-                stopTimer(player.getProgress(), false);
-                player.getProgress().current = null;
-                player.getProgress().locked = false;
+                PlayerProgress progress = player.getProgress();
+                progress.stopStepTimer(false);
+                antiLeave.stop(progress);
+                progress.current = null;
+                progress.locked = false;
+                progress.loanPending = false;
             }
+            settlement.settleGame(room);
             room.touch();
             broadcaster.broadcast(room);
         }
@@ -142,7 +162,7 @@ public class GameEngine {
         synchronized (room) {
             Player player = requirePlaying(room, token);
             PlayerProgress progress = player.getProgress();
-            if (progress.stepIndex != stepIndex) {
+            if (progress.stepIndex != stepIndex || progress.loanPending) {
                 return; // đã sang màn khác rồi (bấm đúp, hoặc hết giờ tự chuyển)
             }
             StepType type = journey.get(stepIndex).type();
@@ -159,17 +179,77 @@ public class GameEngine {
         Room room = requireRoom(code);
         synchronized (room) {
             Player player = requirePlaying(room, token);
-            PlayerProgress progress = player.getProgress();
-            if (progress.current == null || progress.questionSeq != seq) {
-                throw conflict("Câu này đã đóng.");
-            }
-            if (key == null || !KEYS.contains(key)) {
+            PlayerProgress progress = requireQuestion(player, seq);
+            if (key == null || !KEYS.contains(key) || progress.removedKeys.contains(key)) {
                 throw new GameException(HttpStatus.BAD_REQUEST, "Đáp án không hợp lệ.");
             }
             resolve(room, player, key);
             room.touch();
             broadcaster.sendProgress(room, player);
         }
+    }
+
+    public void hint(String code, String token, int seq) {
+        Room room = requireRoom(code);
+        synchronized (room) {
+            Player player = requirePlaying(room, token);
+            requireQuestion(player, seq);
+            moral.hint(player, journey.get(player.getProgress().stepIndex).chapter());
+            room.touch();
+            broadcaster.sendProgress(room, player);
+        }
+    }
+
+    /** Lựa chọn ở một màn đặc biệt (cam kết, quỹ, cướp, vay tiền...). */
+    public void act(String code, String token, ActionRequest request) {
+        Room room = requireRoom(code);
+        synchronized (room) {
+            Player player = requirePlaying(room, token);
+            PlayerProgress progress = player.getProgress();
+            if (progress.stepIndex != request.stepIndex() || !stepName(progress).equals(request.step())) {
+                return; // gửi trễ hoặc bấm đúp
+            }
+            Step step = journey.get(progress.stepIndex);
+            Set<Player> affected = Set.of();
+            if (progress.loanPending) {
+                moral.borrow(player, step.chapter(), request.amount());
+                openStep(room, player);
+            } else {
+                affected = moral.apply(room, player, step, request);
+                enterStep(room, player, progress.stepIndex + 1);
+            }
+            room.touch();
+            broadcaster.sendProgress(room, player);
+            affected.forEach(other -> broadcaster.sendPlayer(room, other));
+        }
+    }
+
+    /** Máy người chơi báo vừa thoát toàn màn hình hoặc rời trang. */
+    public void away(String code, String token, boolean leftFullscreen) {
+        Room room = requireRoom(code);
+        synchronized (room) {
+            Player player = room.findPlayerByToken(token);
+            if (player != null) {
+                antiLeave.away(room, player, leftFullscreen);
+                broadcaster.sendProgress(room, player);
+            }
+        }
+    }
+
+    public void back(String code, String token) {
+        Room room = requireRoom(code);
+        synchronized (room) {
+            Player player = room.findPlayerByToken(token);
+            if (player != null) {
+                antiLeave.back(player);
+                broadcaster.sendProgress(room, player);
+            }
+        }
+    }
+
+    /** Tên màn đang hiện trên máy người chơi. */
+    public String stepName(PlayerProgress progress) {
+        return progress.loanPending ? LOAN_STEP : journey.get(progress.stepIndex).type().name();
     }
 
     // ===== Gọi từ RoomService (đang giữ synchronized(room)) =====
@@ -182,19 +262,50 @@ public class GameEngine {
     }
 
     public void forget(Player player) {
-        stopTimer(player.getProgress(), false);
+        player.getProgress().stopStepTimer(false);
+        antiLeave.stop(player.getProgress());
     }
 
     // ===== Bên trong =====
 
     private void enterStep(Room room, Player player, int index) {
         PlayerProgress progress = player.getProgress();
-        stopTimer(progress, false);
+        int previousChapter = journey.get(progress.stepIndex).chapter();
+        // Rời một chặng thì chốt cam kết của chặng đó
+        if (previousChapter > 0 && previousChapter != journey.get(index).chapter()) {
+            settlement.settlePledge(player, true);
+        }
         progress.stepIndex = index;
+        openStep(room, player);
+    }
+
+    /** Mở màn tại stepIndex. Gọi lại sau khi vay tiền xong. */
+    private void openStep(Room room, Player player) {
+        PlayerProgress progress = player.getProgress();
+        progress.stopStepTimer(false);
         progress.current = null;
         progress.locked = false;
-        Step step = journey.get(index);
+        progress.loanPending = false;
+        progress.removedKeys.clear();
+        Step step = journey.get(progress.stepIndex);
+
+        if (step.type() == StepType.FINISHED) {
+            antiLeave.stop(progress);
+            return;
+        }
+        if (step.type() == StepType.REVIEW) {
+            settlement.payReturns(player, step.chapter() - 1);
+        }
+        // Hết sạch Xu thì phải vay ngân hàng nhà nước rồi mới đi tiếp
+        if (step.type() != StepType.RULES && progress.wallet.total() <= 0) {
+            progress.loanPending = true;
+            startTimer(room, player, config.timers().loan() * 1000L);
+            return;
+        }
         switch (step.type()) {
+            case RULES -> {
+                // không tính giờ
+            }
             case CHAPTER_INTRO -> {
                 progress.correctInChapter = 0;
                 progress.lastResult = null;
@@ -209,10 +320,30 @@ public class GameEngine {
                 drawQuestion(room, player);
             }
             case REVIEW -> startTimer(room, player, config.timers().review() * 1000L);
-            case RULES, FINISHED -> {
-                // không tính giờ
+            default -> {
+                if (moral.prepare(room, player, step)) {
+                    startTimer(room, player, seconds(step.type()) * 1000L);
+                } else {
+                    enterStep(room, player, progress.stepIndex + 1);
+                }
             }
         }
+    }
+
+    private int seconds(StepType type) {
+        GameConfig.Timers t = config.timers();
+        return switch (type) {
+            case PLEDGE -> t.pledge();
+            case SITUATION -> t.situation();
+            case LUCK -> t.luck();
+            case FUND -> t.fund();
+            case SHOP -> t.shop();
+            case RELIEF -> t.relief();
+            case ACCUSE -> t.accuse();
+            case STEAL -> t.steal();
+            case REPENT -> t.repent();
+            default -> throw new IllegalStateException("Màn không có giới hạn giờ riêng: " + type);
+        };
     }
 
     private void drawQuestion(Room room, Player player) {
@@ -228,6 +359,7 @@ public class GameEngine {
         }
         Question question = progress.queue.poll();
         progress.current = question;
+        progress.removedKeys.clear();
         List<String> order = new ArrayList<>(KEYS);
         if (question.shufflable()) {
             Collections.shuffle(order, random);
@@ -239,7 +371,8 @@ public class GameEngine {
 
     private void drawIfWaiting(Room room, Player player) {
         PlayerProgress progress = player.getProgress();
-        if (journey.get(progress.stepIndex).type() == StepType.QUESTIONS
+        if (!progress.ejected && !progress.loanPending
+                && journey.get(progress.stepIndex).type() == StepType.QUESTIONS
                 && progress.current == null && !progress.locked) {
             drawQuestion(room, player);
         }
@@ -253,7 +386,7 @@ public class GameEngine {
         String chosen = displayKey == null ? null : progress.optionOrder.get(KEYS.indexOf(displayKey));
         boolean correct = question.correctKey().equals(chosen);
 
-        stopTimer(progress, false);
+        progress.stopStepTimer(false);
         progress.current = null;
         progress.chapterAnswers.add(new AnswerRecord(question, chosen, correct));
 
@@ -271,7 +404,7 @@ public class GameEngine {
         if (chapterDone) {
             gained += config.chapterCompleteXu();
         }
-        progress.xu += gained;
+        progress.wallet.addOpen(gained);
         progress.lastResult = new LastResult(progress.questionSeq, true, false, gained);
         if (chapterDone) {
             enterStep(room, player, progress.stepIndex + 1);
@@ -280,23 +413,36 @@ public class GameEngine {
         }
     }
 
-    /** Hết giờ: việc phải làm phụ thuộc người đó đang ở đâu. */
+    /** Hết giờ: việc phải làm phụ thuộc người đó đang ở đâu. Trả về người khác bị ảnh hưởng. */
     private void onTimeUp(Room room, Player player) {
         PlayerProgress progress = player.getProgress();
-        if (journey.get(progress.stepIndex).type() != StepType.QUESTIONS) {
-            enterStep(room, player, progress.stepIndex + 1);
-        } else if (progress.current != null) {
-            resolve(room, player, null);
-        } else if (progress.locked) {
-            progress.locked = false;
-            stopTimer(progress, false);
-            drawQuestion(room, player);
+        Step step = journey.get(progress.stepIndex);
+        if (progress.loanPending) {
+            moral.borrow(player, step.chapter(), null); // không chọn thì vay mức thấp nhất
+            openStep(room, player);
+            return;
+        }
+        switch (step.type()) {
+            case QUESTIONS -> {
+                if (progress.current != null) {
+                    resolve(room, player, null);
+                } else if (progress.locked) {
+                    progress.locked = false;
+                    progress.stopStepTimer(false);
+                    drawQuestion(room, player);
+                }
+            }
+            case CHAPTER_INTRO, REVIEW -> enterStep(room, player, progress.stepIndex + 1);
+            default -> {
+                moral.apply(room, player, step, null); // lựa chọn mặc định: không làm gì
+                enterStep(room, player, progress.stepIndex + 1);
+            }
         }
     }
 
     private void startTimer(Room room, Player player, long millis) {
         PlayerProgress progress = player.getProgress();
-        stopTimer(progress, false);
+        progress.stopStepTimer(false);
         int version = progress.timerVersion;
         progress.deadline = scheduler.now() + millis;
         progress.cancelTimer = scheduler.schedule(() -> {
@@ -313,21 +459,18 @@ public class GameEngine {
         }, millis);
     }
 
-    private void stopTimer(PlayerProgress progress, boolean keepDeadline) {
-        progress.timerVersion++;
-        if (progress.cancelTimer != null) {
-            progress.cancelTimer.run();
-            progress.cancelTimer = null;
-        }
-        if (!keepDeadline) {
-            progress.deadline = null;
-        }
-    }
-
     private <T> List<T> shuffled(List<T> source) {
         List<T> copy = new ArrayList<>(source);
         Collections.shuffle(copy, random);
         return copy;
+    }
+
+    private PlayerProgress requireQuestion(Player player, int seq) {
+        PlayerProgress progress = player.getProgress();
+        if (progress.current == null || progress.questionSeq != seq) {
+            throw conflict("Câu này đã đóng.");
+        }
+        return progress;
     }
 
     private Room requireRoom(String code) {
@@ -346,13 +489,17 @@ public class GameEngine {
         if (player == null) {
             throw new GameException(HttpStatus.UNAUTHORIZED, "Phiên chơi không còn hiệu lực.");
         }
-        switch (room.getStatus()) {
-            case LOBBY -> throw conflict("Trò chơi chưa bắt đầu.");
-            case PAUSED -> throw conflict("Trò chơi đang tạm dừng.");
-            case ENDED -> throw conflict("Trò chơi đã kết thúc.");
-            case PLAYING -> {
-                return player;
-            }
+        if (room.getStatus() == RoomStatus.LOBBY) {
+            throw conflict("Trò chơi chưa bắt đầu.");
+        }
+        if (room.getStatus() == RoomStatus.PAUSED) {
+            throw conflict("Trò chơi đang tạm dừng.");
+        }
+        if (room.getStatus() == RoomStatus.ENDED) {
+            throw conflict("Trò chơi đã kết thúc.");
+        }
+        if (player.getProgress().ejected) {
+            throw conflict("Lượt chơi của bạn đã kết thúc.");
         }
         return player;
     }

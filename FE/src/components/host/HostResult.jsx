@@ -44,6 +44,11 @@ export default function HostResult({ room, game }) {
         </span>
       </div>
       <p className="muted">Đây là bảng Xu công khai. Màn kết đầy đủ được làm ở mốc 4.</p>
+      <ul className="news">
+        {game.news.slice(-4).map((item) => (
+          <li key={item.seq}>{item.text}</li>
+        ))}
+      </ul>
       <Board title="Bảng xếp hạng" rows={board.filter((r) => !isLate(r))} />
       <Board title="Chưa hoàn thành" rows={board.filter(isLate)} />
     </div>

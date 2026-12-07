@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Button, Popconfirm } from 'antd';
+import { CrownFilled, FlagFilled } from '@ant-design/icons';
 import useNow from '../../hooks/useNow.js';
 import { buildBoard, formatClock } from './board.js';
 
@@ -8,6 +9,16 @@ const STEP_TEXT = {
   CHAPTER_INTRO: (r) => `Chặng ${r.chapter}`,
   QUESTIONS: (r) => `Chặng ${r.chapter} · ${r.correct}/${r.needed} câu`,
   REVIEW: (r) => `Chặng ${r.chapter} · xem đáp án`,
+  // Không nói rõ đang ở màn nào, để không đoán được ai đang làm gì
+  PLEDGE: (r) => `Chặng ${r.chapter}`,
+  SITUATION: (r) => `Chặng ${r.chapter}`,
+  LUCK: (r) => `Chặng ${r.chapter}`,
+  FUND: (r) => `Chặng ${r.chapter}`,
+  SHOP: (r) => `Chặng ${r.chapter}`,
+  RELIEF: (r) => `Chặng ${r.chapter}`,
+  ACCUSE: (r) => `Chặng ${r.chapter}`,
+  STEAL: (r) => `Chặng ${r.chapter}`,
+  REPENT: (r) => `Chặng ${r.chapter}`,
   FINISHED: () => 'Đã xong',
 };
 
@@ -16,11 +27,23 @@ function ChapterTrack({ row }) {
   return (
     <span className="track" aria-hidden="true">
       {[1, 2, 3, 4, 5].map((n) => {
-        const passed = row.finished || n < row.chapter || (n === row.chapter && row.step === 'REVIEW');
+        // Qua được vòng câu hỏi của chặng nào thì ô chặng đó đầy
+        const afterQuestions = !['CHAPTER_INTRO', 'PLEDGE', 'QUESTIONS'].includes(row.step);
+        const passed = row.finished || n < row.chapter || (n === row.chapter && afterQuestions);
         const current = !passed && n === row.chapter;
         return <i key={n} className={passed ? 'passed' : current ? 'current' : ''} />;
       })}
     </span>
+  );
+}
+
+/** Đồ mua ở cửa hàng hào nhoáng. */
+function Items({ items }) {
+  return (
+    <>
+      {items.includes('FLAG') && <FlagFilled className="item-flag" aria-label="Cờ hiệu lấp lánh" />}
+      {items.includes('THRONE') && <CrownFilled className="item-throne" aria-label="Ngai vàng" />}
+    </>
   );
 }
 
@@ -78,16 +101,24 @@ export default function HostPlaying({ room, game, send }) {
             <span className="dot" style={{ background: row.color }} />
             <span className="player-name">
               {row.name}
+              <Items items={row.items} />
               {row.teamName && <small>Đội {row.teamName}</small>}
             </span>
             <span className="board-progress">
               <ChapterTrack row={row} />
-              <small>{STEP_TEXT[row.step](row)}</small>
+              <small>{row.ejected ? 'Đã dừng lượt' : STEP_TEXT[row.step](row)}</small>
             </span>
             <span className="board-xu">{row.xu}</span>
           </li>
         ))}
       </ol>
+
+      {/* Hai thông báo mới nhất */}
+      <ul className="news" aria-live="polite">
+        {game.news.slice(-2).map((item) => (
+          <li key={item.seq}>{item.text}</li>
+        ))}
+      </ul>
     </div>
   );
 }

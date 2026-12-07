@@ -245,6 +245,50 @@ ul { list-style: none; margin: 0; padding: 0; }
 .board.compact .track { gap: 3px; }
 .board.compact .track i { height: 6px; }
 
+/* ===== màn đặc biệt trên máy người chơi ===== */
+.action { max-width: 560px; }
+.action .timebar { margin-bottom: 12px; }
+.action p { margin: 0 0 8px; }
+.situation-text { font-weight: 600; font-size: 17px; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 2px solid #eee2bd;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.choice.selected { border-color: var(--red); background: #fdecec; }
+.choice:disabled { opacity: 0.45; cursor: default; }
+.choice:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.choice-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.choice-extra { font-weight: 800; color: var(--red); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scroll-list { max-height: 38dvh; overflow-y: auto; overscroll-behavior: contain; }
+.secret { padding: 8px 12px; border-radius: 10px; background: #f3f1ea; }
+.link-quiet { align-self: flex-start; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 13px; color: #8a8a8a; cursor: pointer; }
+.shop-items { display: flex; flex-direction: column; gap: 12px; }
+.hint-button { align-self: center; padding: 10px 16px; border: 1px dashed var(--red); border-radius: 999px; background: #fff; font: inherit; font-weight: 600; color: var(--red); cursor: pointer; }
+.hint-button:disabled { opacity: 0.5; cursor: default; }
+.gate { z-index: 19; }
+.gate-count { margin: 0; font-size: 96px; font-weight: 800; line-height: 1.1; color: var(--red); font-variant-numeric: tabular-nums; }
+
+/* ===== thông báo và đồ hào nhoáng trên màn chiếu ===== */
+.news { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0; }
+.news li { padding: 6px 14px; border-radius: 999px; background: var(--yellow); color: var(--dark-red); font-weight: 600; }
+.item-flag { margin-left: 6px; color: var(--red); }
+.item-throne { margin-left: 6px; color: #d4a017; }
+
 @media (prefers-reduced-motion: reduce) {
   .xu, .verdict-right { animation: none; }
   .option, .timebar-fill { transition: none; }

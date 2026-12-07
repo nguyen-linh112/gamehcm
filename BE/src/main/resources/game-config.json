@@ -10,6 +10,58 @@
     "question": 15,
     "wrongLock": 6,
     "chapterIntro": 6,
-    "review": 20
-  }
+    "review": 20,
+    "pledge": 10,
+    "situation": 18,
+    "fund": 15,
+    "luck": 15,
+    "shop": 10,
+    "accuse": 15,
+    "steal": 15,
+    "relief": 10,
+    "repent": 12,
+    "loan": 10
+  },
+  "hint": { "cost": 5, "duc": -2 },
+  "pledge": { "kept": 3, "broken": -7 },
+  "fund": {
+    "rounds": {
+      "2": { "perPerson": 10, "reward": 15 },
+      "3": { "perPerson": 20, "reward": 30 }
+    },
+    "withdrawMax": 30,
+    "step": 5,
+    "ducFull": 3,
+    "ducPartial": 1,
+    "ducNone": -2,
+    "ducEmbezzle": -6,
+    "ducBrokenBridge": -3
+  },
+  "shop": [
+    { "id": "FLAG", "name": "Cờ hiệu lấp lánh", "price": 10, "duc": -1 },
+    { "id": "THRONE", "name": "Ngai vàng", "price": 25, "duc": -3 }
+  ],
+  "steal": {
+    "maxAmount": 15,
+    "tiers": [
+      { "from": 1, "stealDuc": 0, "shareDuc": 0 },
+      { "from": 3, "stealDuc": -2, "shareDuc": 1 },
+      { "from": 7, "stealDuc": -3, "shareDuc": 2 },
+      { "from": 11, "stealDuc": -4, "shareDuc": 3 }
+    ],
+    "rankBonusFrom": 3,
+    "stealBottomHalf": -1,
+    "stealLast": -2,
+    "shareBottomHalf": 1,
+    "shareLast": 2
+  },
+  "relief": [
+    { "amount": 5, "duc": 2 },
+    { "amount": 10, "duc": 3 }
+  ],
+  "accuse": { "rewardXu": 5, "penaltyXu": 15, "wrongXu": 10, "ducRight": 3, "ducWrong": -4, "ducCaught": -2 },
+  "situation": { "bestXu": 3, "ducBest": 3, "ducMinor": -2, "ducMedium": -4, "ducSevere": -5 },
+  "repent": { "recoverPercent": 60 },
+  "loan": { "min": 20, "max": 100, "step": 10, "interestPercent": 10 },
+  "antiLeave": { "enabled": true, "graceSeconds": 3, "returnSeconds": 7, "xu": 3, "duc": -3 }
 }

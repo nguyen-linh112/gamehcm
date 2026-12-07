@@ -5,7 +5,10 @@ import org.springframework.messaging.handler.annotation.MessageExceptionHandler;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.simp.annotation.SendToUser;
 import org.springframework.stereotype.Controller;
+import vn.daoduc.game.dto.ActionRequest;
 import vn.daoduc.game.dto.AnswerRequest;
+import vn.daoduc.game.dto.AwayRequest;
+import vn.daoduc.game.dto.HintRequest;
 import vn.daoduc.game.dto.ErrorResponse;
 import vn.daoduc.game.dto.KickRequest;
 import vn.daoduc.game.dto.NextRequest;
@@ -66,6 +69,26 @@ public class GameWsController {
     @MessageMapping("/room/{code}/answer")
     public void answer(@DestinationVariable String code, AnswerRequest request, Principal principal) {
         engine.answer(code, principal.getName(), request.seq(), request.key());
+    }
+
+    @MessageMapping("/room/{code}/act")
+    public void act(@DestinationVariable String code, ActionRequest request, Principal principal) {
+        engine.act(code, principal.getName(), request);
+    }
+
+    @MessageMapping("/room/{code}/hint")
+    public void hint(@DestinationVariable String code, HintRequest request, Principal principal) {
+        engine.hint(code, principal.getName(), request.seq());
+    }
+
+    @MessageMapping("/room/{code}/away")
+    public void away(@DestinationVariable String code, AwayRequest request, Principal principal) {
+        engine.away(code, principal.getName(), request.fullscreen());
+    }
+
+    @MessageMapping("/room/{code}/back")
+    public void back(@DestinationVariable String code, Principal principal) {
+        engine.back(code, principal.getName());
     }
 
     @MessageMapping("/room/{code}/host/kick")

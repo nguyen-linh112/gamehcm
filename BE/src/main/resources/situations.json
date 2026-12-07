@@ -1,0 +1,41 @@
+[
+  {
+    "id": "s2",
+    "chapter": 2,
+    "text": "Bạn là cán bộ phường. Gần hết giờ làm, một bác nông dân đi 30 km đến nộp hồ sơ nhưng còn thiếu một giấy tờ. Bạn làm gì?",
+    "options": [
+      { "key": "A", "grade": "MINOR", "text": "Lịch sự hẹn bác hôm khác mang đủ giấy tờ rồi hãy đến" },
+      { "key": "B", "grade": "BEST", "text": "Nhận phần đã đủ, ghi rõ giấy còn thiếu và chỉ cách bổ sung để bác đỡ phải đi lại" },
+      { "key": "C", "grade": "MEDIUM", "text": "Tự ghi thay giấy còn thiếu cho xong, miễn là bác khỏi vất vả" },
+      { "key": "D", "grade": "SEVERE", "text": "Gợi ý bác “bồi dưỡng” một chút để hồ sơ được làm ngay" }
+    ],
+    "explanation": "Phục vụ nhân dân là tận tình giúp dân giải quyết việc, nhưng đúng quy định. Hẹn lại cho xong thì thiếu trách nhiệm với dân; làm sai giấy tờ gây hậu quả về sau; vòi vĩnh là tham ô, nhũng nhiễu dân.",
+    "verify": true
+  },
+  {
+    "id": "s4",
+    "chapter": 4,
+    "text": "Bạn là trưởng nhóm. Một thành viên đang có chuyện buồn ở nhà, làm hỏng phần việc khiến cả nhóm bị điểm thấp. Bạn làm gì?",
+    "options": [
+      { "key": "A", "grade": "MEDIUM", "text": "Phê bình bạn ấy trước cả nhóm để mọi người cùng rút kinh nghiệm" },
+      { "key": "B", "grade": "MINOR", "text": "Lặng lẽ làm lại phần đó giúp bạn và không bao giờ nhắc tới lỗi" },
+      { "key": "C", "grade": "BEST", "text": "Gặp riêng hỏi thăm, chỉ rõ lỗi, cùng bạn tìm cách sửa và chia lại việc nếu cần" },
+      { "key": "D", "grade": "SEVERE", "text": "Đề nghị giảng viên gạch tên bạn ấy khỏi nhóm" }
+    ],
+    "explanation": "Thương yêu con người không phải là dung túng, cũng không phải là vùi dập: nghiêm với mình, rộng lượng với người và giúp nhau sửa khuyết điểm.",
+    "verify": true
+  },
+  {
+    "id": "s5",
+    "chapter": 5,
+    "text": "Bạn là lớp trưởng và vừa nhắc cả lớp không được đi muộn. Sáng nay chính bạn ngủ quên nên đến muộn. Bạn làm gì?",
+    "options": [
+      { "key": "A", "grade": "MINOR", "text": "Tự nhủ lần sau đi sớm hơn, không cần nói gì với lớp" },
+      { "key": "B", "grade": "MEDIUM", "text": "Nói là bị kẹt xe để cả lớp thông cảm" },
+      { "key": "C", "grade": "SEVERE", "text": "Nhờ bạn thư ký đừng ghi tên mình vào sổ" },
+      { "key": "D", "grade": "BEST", "text": "Nhận lỗi trước lớp, chịu đúng mức phạt như mọi người và tìm cách không tái diễn" }
+    ],
+    "explanation": "Nói đi đôi với làm, người giữ vai trò càng phải nêu gương. Giấu lỗi, nói dối hay lợi dụng vị trí để được bỏ qua đều làm mất lòng tin.",
+    "verify": true
+  }
+]

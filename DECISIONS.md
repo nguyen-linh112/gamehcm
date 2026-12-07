@@ -27,5 +27,39 @@ Luật chơi đã chốt nằm trong `SPEC.md`. File này ghi những chỗ tự
 - Trên 12 người, bảng tiến độ tự thu nhỏ để 35 người vừa một màn chiếu.
 - Bảng cuối tạm xếp theo Xu công khai cho tới mốc 4.
 
+## Mốc 3
+
+### Chống rời màn hình (nhóm nên đọc kỹ)
+- **Chỉ tính từ khi người chơi bấm "Vào chơi" ở màn luật** (SPEC ghi "từ lúc bắt đầu"). Lý do: khi người dẫn
+  bấm Bắt đầu, ai chưa nhìn điện thoại sẽ bị phạt rồi bị loại ngay.
+- Cửa sổ mất tiêu điểm (kéo thanh thông báo, có cuộc gọi, bấm sang chương trình khác) cũng tính là rời trang,
+  được 3 giây.
+- Máy không bật được toàn màn hình (một số trình duyệt trong Zalo, Messenger...) thì sau 1,5 giây cho chơi tiếp,
+  vẫn tính rời trang. iPhone không bắt toàn màn hình.
+- Chỉ mất mạng thì không tính; rời màn lúc đang tạm dừng cũng không tính.
+- Tắt được bằng `antiLeave.enabled` trong `game-config.json`.
+
+### Tiền và các màn đặc biệt
+- Khoản chi trừ sổ công khai trước, thiếu mới trừ sổ ẩn, nên Xu công khai không bao giờ âm.
+  Đủ tiền hay không xét theo tổng hai sổ.
+- Quỹ cầu: thanh góp tối đa bằng Xu công khai. Hết giờ tính là không góp (Đức −2).
+- Tự kiểm điểm: trả nhiều nhất bằng số đang có; tiền cướp về lại nạn nhân theo tỉ lệ, tiền rút về lại quỹ;
+  Đức hồi theo tỉ lệ đã trả.
+- Cam kết chưa phá mà ván dừng giữa chặng thì không được thưởng.
+- Không tố cáo cùng một người hai lần.
+- Thưởng/trừ thêm theo thứ hạng khi cướp, chia sẻ chỉ xét khi có từ 2 người khác với tổng Xu không bằng nhau.
+- Hết Xu được kiểm tra mỗi lần chuyển màn; có 10 giây chọn, không chọn thì vay 20.
+
+### Vận may
+- Kết quả đều ghi sổ ẩn, người chơi chỉ biết ở cuối ván.
+- Tiền quay về sau (ông lão, cô gái bị giữ trừ nợ, hùn vốn, "lãi khủng", bạn mượn tiền) được trả ở màn xem lại
+  đáp án của chặng sau, hoặc khi kết thúc ván.
+- Khoảng Xu tự chọn: ông lão 1–10, "lãi khủng" 20–50, bạn mượn 5–20. Cho ông lão 1–4 Xu không cộng Đức.
+- Hùn vốn lựa chọn B: 30% còn lại thì thu về đúng vốn.
+
+### Màn chiếu
+- Các màn đặc biệt chỉ hiện "Chặng N", để không đoán được ai đang làm gì. Người bị loại hiện "Đã dừng lượt".
+- Bấm Kết thúc đã chốt quỹ cầu, tố cáo và tiền vận may. Công thức điểm cuối, chia đội và trả nợ làm ở mốc 4.
+
 ## Việc cần nhớ cho mốc 6
 - Khi mở ra internet, chỉ cho tạo phòng từ chính laptop (người ngoài vào qua tunnel không được tạo phòng).
