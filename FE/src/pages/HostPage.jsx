@@ -5,13 +5,15 @@ import { clearToken, loadToken } from '../api/session.js';
 import useRoomSocket from '../hooks/useRoomSocket.js';
 import ConnectionBanner from '../components/ConnectionBanner.jsx';
 import HostLobby from '../components/host/HostLobby.jsx';
+import HostPlaying from '../components/host/HostPlaying.jsx';
+import HostResult from '../components/host/HostResult.jsx';
 
 export default function HostPage() {
   const code = useParams().code.toUpperCase();
   const { message } = App.useApp();
   const [token, setToken] = useState(() => loadToken('host', code));
 
-  const { publicState, connected, send } = useRoomSocket(code, token, {
+  const { publicState, hostState, connected, send } = useRoomSocket(code, token, {
     onError: (text) => message.error(text),
     onInvalid: () => {
       clearToken('host', code);
@@ -48,12 +50,10 @@ export default function HostPage() {
           onKick={(playerId) => send('/host/kick', { playerId })}
         />
       )}
-      {publicState && publicState.status !== 'LOBBY' && (
-        <section className="stamp center">
-          <h2>Ván đã bắt đầu với {publicState.players.length} người</h2>
-          <p>Phần chơi đang được làm ở mốc 2.</p>
-        </section>
+      {(publicState?.status === 'PLAYING' || publicState?.status === 'PAUSED') && hostState && (
+        <HostPlaying room={publicState} game={hostState} send={send} />
       )}
+      {publicState?.status === 'ENDED' && hostState && <HostResult room={publicState} game={hostState} />}
     </main>
   );
 }

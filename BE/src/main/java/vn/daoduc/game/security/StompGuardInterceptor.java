@@ -47,7 +47,7 @@ public class StompGuardInterceptor implements ChannelInterceptor {
         if (user == null || destination == null) {
             return false;
         }
-        if (destination.equals("/user/queue/private") || destination.equals("/user/queue/errors")) {
+        if (destination.startsWith("/user/queue/")) {
             return true;
         }
         return registry.findRoomByToken(user.getName())

@@ -5,8 +5,11 @@ import org.springframework.messaging.handler.annotation.MessageExceptionHandler;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.simp.annotation.SendToUser;
 import org.springframework.stereotype.Controller;
+import vn.daoduc.game.dto.AnswerRequest;
 import vn.daoduc.game.dto.ErrorResponse;
 import vn.daoduc.game.dto.KickRequest;
+import vn.daoduc.game.dto.NextRequest;
+import vn.daoduc.game.service.GameEngine;
 import vn.daoduc.game.service.GameException;
 import vn.daoduc.game.service.RoomService;
 
@@ -18,8 +21,11 @@ public class GameWsController {
 
     private final RoomService roomService;
 
-    public GameWsController(RoomService roomService) {
+    private final GameEngine engine;
+
+    public GameWsController(RoomService roomService, GameEngine engine) {
         this.roomService = roomService;
+        this.engine = engine;
     }
 
     @MessageMapping("/room/{code}/sync")
@@ -34,7 +40,32 @@ public class GameWsController {
 
     @MessageMapping("/room/{code}/host/start")
     public void start(@DestinationVariable String code, Principal principal) {
-        roomService.start(code, principal.getName());
+        engine.start(code, principal.getName());
+    }
+
+    @MessageMapping("/room/{code}/host/pause")
+    public void pause(@DestinationVariable String code, Principal principal) {
+        engine.pause(code, principal.getName());
+    }
+
+    @MessageMapping("/room/{code}/host/resume")
+    public void resume(@DestinationVariable String code, Principal principal) {
+        engine.resume(code, principal.getName());
+    }
+
+    @MessageMapping("/room/{code}/host/end")
+    public void end(@DestinationVariable String code, Principal principal) {
+        engine.end(code, principal.getName());
+    }
+
+    @MessageMapping("/room/{code}/next")
+    public void next(@DestinationVariable String code, NextRequest request, Principal principal) {
+        engine.next(code, principal.getName(), request.stepIndex());
+    }
+
+    @MessageMapping("/room/{code}/answer")
+    public void answer(@DestinationVariable String code, AnswerRequest request, Principal principal) {
+        engine.answer(code, principal.getName(), request.seq(), request.key());
     }
 
     @MessageMapping("/room/{code}/host/kick")

@@ -20,6 +20,12 @@ public class Room {
     private Instant lastActivity = Instant.now();
     private int colorCounter = 0;
 
+    // Đồng hồ tổng của ván (epoch millis)
+    public long startedAt;
+    public long pausedAt;
+    public long pausedTotal;
+    public long endedAt;
+
     public Room(String code, String hostToken) {
         this.code = code;
         this.hostToken = hostToken;

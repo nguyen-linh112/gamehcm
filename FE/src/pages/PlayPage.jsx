@@ -7,6 +7,7 @@ import useRoomSocket from '../hooks/useRoomSocket.js';
 import ConnectionBanner from '../components/ConnectionBanner.jsx';
 import JoinForm from '../components/player/JoinForm.jsx';
 import WaitingRoom from '../components/player/WaitingRoom.jsx';
+import PlayScreen from '../components/player/play/PlayScreen.jsx';
 
 export default function PlayPage() {
   const code = useParams().code.toUpperCase();
@@ -90,15 +91,15 @@ export default function PlayPage() {
       />
     );
   } else if (view.step === 'inRoom' && publicState && privateState && !privateState.removed) {
-    content =
-      publicState.status === 'LOBBY' ? (
+    if (publicState.status === 'LOBBY') {
+      content = (
         <WaitingRoom code={code} me={privateState} room={publicState} onLeave={() => send('/leave')} />
-      ) : (
-        <section className="stamp center">
-          <h2>Ván đã bắt đầu</h2>
-          <p>Phần chơi đang được làm ở mốc 2.</p>
-        </section>
       );
+    } else if (privateState.play) {
+      content = <PlayScreen me={privateState} status={publicState.status} send={send} />;
+    } else {
+      content = <Spin size="large" />;
+    }
   } else {
     content = <Spin size="large" />;
   }

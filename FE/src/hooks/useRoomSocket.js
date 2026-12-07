@@ -9,6 +9,7 @@ import { getRole } from '../api/http.js';
 export default function useRoomSocket(code, token, { onError, onInvalid } = {}) {
   const [publicState, setPublicState] = useState(null);
   const [privateState, setPrivateState] = useState(null);
+  const [hostState, setHostState] = useState(null);
   const [connected, setConnected] = useState(false);
   const clientRef = useRef(null);
   const handlers = useRef({});
@@ -17,17 +18,21 @@ export default function useRoomSocket(code, token, { onError, onInvalid } = {}) 
   useEffect(() => {
     setPublicState(null);
     setPrivateState(null);
+    setHostState(null);
     if (!token) return undefined;
 
     let stopped = false;
     const client = createStompClient(token);
     clientRef.current = client;
     const body = (frame) => JSON.parse(frame.body);
+    // receivedAt: mốc theo đồng hồ máy này, dùng để bù lệch giờ với server
+    const stamped = (frame) => ({ ...body(frame), receivedAt: Date.now() });
 
     client.onConnect = () => {
       setConnected(true);
       client.subscribe(`/topic/room/${code}/public`, (f) => setPublicState(body(f)));
-      client.subscribe('/user/queue/private', (f) => setPrivateState(body(f)));
+      client.subscribe('/user/queue/private', (f) => setPrivateState(stamped(f)));
+      client.subscribe('/user/queue/host', (f) => setHostState(stamped(f)));
       client.subscribe('/user/queue/errors', (f) => handlers.current.onError?.(body(f).message));
       client.publish({ destination: `/app/room/${code}/sync` });
     };
@@ -69,5 +74,5 @@ export default function useRoomSocket(code, token, { onError, onInvalid } = {}) 
     [code],
   );
 
-  return { publicState, privateState, connected, send };
+  return { publicState, privateState, hostState, connected, send };
 }

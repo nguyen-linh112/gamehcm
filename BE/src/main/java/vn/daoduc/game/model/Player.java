@@ -11,6 +11,7 @@ public class Player {
     private final String color;
     private final String teamId; // null = chơi một mình
     private final Set<String> sessionIds = new HashSet<>(); // các kết nối đang mở
+    private final PlayerProgress progress = new PlayerProgress();
 
     public Player(String id, String token, String name, String color, String teamId) {
         this.id = id;
@@ -42,6 +43,10 @@ public class Player {
 
     public Set<String> getSessionIds() {
         return sessionIds;
+    }
+
+    public PlayerProgress getProgress() {
+        return progress;
     }
 
     public boolean isOnline() {

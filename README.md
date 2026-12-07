@@ -4,7 +4,7 @@ Game web cho môn Tư tưởng Hồ Chí Minh, chương VI (đạo đức). Lu�
 
 ## Tiến độ
 - [x] Mốc 1: tạo phòng, vào phòng, đội bằng mã PIN, mã QR, danh sách người vào trực tiếp
-- [ ] Mốc 2: câu hỏi, đường đi riêng từng người, Tạm dừng / Kết thúc
+- [x] Mốc 2: câu hỏi 5 chặng, mỗi người tự đi, bảng tiến độ trên màn chiếu, Tạm dừng / Kết thúc
 - [ ] Mốc 3: cơ chế đạo đức · Mốc 4: màn kết · Mốc 5: hoàn thiện, bot · Mốc 6: đóng gói, Cloudflare Tunnel
 
 ## Yêu cầu
@@ -36,5 +36,14 @@ hoặc trình duyệt khác.
 cd BE; .\mvnw.cmd test
 ```
 
+## Điều khiển trên màn chiếu
+Phím **P**: tạm dừng / tiếp tục. Nút **Kết thúc trò chơi**: chốt ván (không chơi tiếp được).
+Bảng cuối hiện nay chỉ xếp theo Xu công khai; màn kết đầy đủ có ở mốc 4.
+
 ## Sửa các con số
-`BE/src/main/resources/game-config.json` (số người tối đa, cỡ đội, số người tối thiểu). Sửa xong khởi động lại backend.
+`BE/src/main/resources/game-config.json` (số người tối đa, cỡ đội, Xu, số câu đúng mỗi chặng, thời gian các màn).
+Sửa xong khởi động lại backend.
+
+## Sửa câu hỏi
+`BE/src/main/resources/questions.json`. Câu có `"verify": true` **cần nhóm đối chiếu với giáo trình**;
+khi backend khởi động, nó in ra danh sách mã các câu này. Đối chiếu xong thì đổi thành `false`.

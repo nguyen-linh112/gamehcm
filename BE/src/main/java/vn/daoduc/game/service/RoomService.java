@@ -20,7 +20,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-/** Tạo phòng, vào phòng, chia đội, bắt đầu, đưa người ra khỏi phòng. */
+/** Tạo phòng, vào phòng, chia đội, theo dõi kết nối, đưa người ra khỏi phòng. */
 @Service
 public class RoomService {
 
@@ -36,12 +36,14 @@ public class RoomService {
     private final RoomRegistry registry;
     private final StateBroadcaster broadcaster;
     private final GameConfig config;
+    private final GameEngine engine;
     private final SecureRandom random = new SecureRandom();
 
-    public RoomService(RoomRegistry registry, StateBroadcaster broadcaster, GameConfig config) {
+    public RoomService(RoomRegistry registry, StateBroadcaster broadcaster, GameConfig config, GameEngine engine) {
         this.registry = registry;
         this.broadcaster = broadcaster;
         this.config = config;
+        this.engine = engine;
     }
 
     public CreateRoomResponse createRoom() {
@@ -112,23 +114,13 @@ public class RoomService {
         synchronized (room) {
             requireMember(room, token);
             room.touch();
-            broadcaster.broadcast(room);
-        }
-    }
-
-    public void start(String code, String token) {
-        Room room = requireRoom(code);
-        synchronized (room) {
-            requireHost(room, token);
-            if (room.getStatus() != RoomStatus.LOBBY) {
-                throw conflict("Ván đã bắt đầu.");
+            broadcaster.sendPublic(room);
+            Player player = room.findPlayerByToken(token);
+            if (player == null) {
+                broadcaster.sendHost(room);
+            } else {
+                broadcaster.sendPlayer(room, player);
             }
-            if (room.getPlayers().size() < config.minPlayersToStart()) {
-                throw conflict("Cần ít nhất " + config.minPlayersToStart() + " người để bắt đầu.");
-            }
-            room.setStatus(RoomStatus.PLAYING);
-            room.touch();
-            broadcaster.broadcast(room);
         }
     }
 
@@ -164,16 +156,18 @@ public class RoomService {
     public void connected(String token, String sessionId) {
         registry.findRoomByToken(token).ifPresent(room -> {
             synchronized (room) {
+                room.touch();
                 if (room.getHostToken().equals(token)) {
                     room.getHostSessionIds().add(sessionId);
-                } else {
-                    Player player = room.findPlayerByToken(token);
-                    if (player != null) {
-                        player.getSessionIds().add(sessionId);
-                    }
+                    return; // màn chiếu sẽ tự gửi sync
                 }
-                room.touch();
-                broadcaster.broadcast(room);
+                Player player = room.findPlayerByToken(token);
+                if (player != null) {
+                    player.getSessionIds().add(sessionId);
+                    engine.onConnected(room, player);
+                    broadcaster.sendPublic(room);
+                    broadcaster.sendProgress(room, player);
+                }
             }
         });
     }
@@ -185,8 +179,8 @@ public class RoomService {
                 Player player = room.findPlayerByToken(token);
                 if (player != null) {
                     player.getSessionIds().remove(sessionId);
+                    broadcaster.sendPublic(room);
                 }
-                broadcaster.broadcast(room);
             }
         });
     }
@@ -198,6 +192,7 @@ public class RoomService {
         for (Room room : List.copyOf(registry.all())) {
             synchronized (room) {
                 if (!room.hasAnyConnection() && room.getLastActivity().isBefore(limit)) {
+                    room.getPlayers().values().forEach(engine::forget);
                     registry.remove(room);
                 }
             }
@@ -205,6 +200,7 @@ public class RoomService {
     }
 
     private void removePlayer(Room room, Player player) {
+        engine.forget(player);
         room.getPlayers().remove(player.getId());
         registry.removeToken(player.getToken());
         // Đội không còn ai thì xóa luôn

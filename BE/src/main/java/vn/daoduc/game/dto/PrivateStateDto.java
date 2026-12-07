@@ -6,9 +6,10 @@ public record PrivateStateDto(String playerId,
                               String color,
                               String teamName,
                               String teamPin,
-                              boolean removed) {
+                              boolean removed,
+                              PlayView play) {
 
     public static PrivateStateDto removedNotice() {
-        return new PrivateStateDto(null, null, null, null, null, true);
+        return new PrivateStateDto(null, null, null, null, null, true, null);
     }
 }

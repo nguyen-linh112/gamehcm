@@ -2,7 +2,6 @@ package vn.daoduc.game;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import vn.daoduc.game.config.GameConfig;
 import vn.daoduc.game.dto.CreateRoomResponse;
 import vn.daoduc.game.dto.JoinMode;
 import vn.daoduc.game.dto.JoinRequest;
@@ -12,24 +11,24 @@ import vn.daoduc.game.model.RoomStatus;
 import vn.daoduc.game.service.GameException;
 import vn.daoduc.game.service.RoomRegistry;
 import vn.daoduc.game.service.RoomService;
-import vn.daoduc.game.service.StateBroadcaster;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.mock;
 
 class RoomServiceTest {
 
+    private TestGame game;
     private RoomRegistry registry;
     private RoomService service;
     private CreateRoomResponse host;
 
     @BeforeEach
     void setUp() {
-        registry = new RoomRegistry();
-        service = new RoomService(registry, mock(StateBroadcaster.class), new GameConfig(35, 4, 2));
-        host = service.createRoom();
+        game = new TestGame();
+        registry = game.registry;
+        service = game.rooms;
+        host = game.host;
     }
 
     private JoinResponse solo(String name) {
@@ -95,10 +94,10 @@ class RoomServiceTest {
     @Test
     void onlyHostCanStartAndNobodyJoinsAfterwards() {
         JoinResponse first = solo("Một");
-        assertEquals("Cần ít nhất 2 người để bắt đầu.", errorOf(() -> service.start(host.code(), host.hostToken())));
+        assertEquals("Cần ít nhất 2 người để bắt đầu.", errorOf(() -> game.engine.start(host.code(), host.hostToken())));
         solo("Hai");
-        assertThrows(GameException.class, () -> service.start(host.code(), first.token()));
-        service.start(host.code(), host.hostToken());
+        assertThrows(GameException.class, () -> game.engine.start(host.code(), first.token()));
+        game.engine.start(host.code(), host.hostToken());
         assertEquals(RoomStatus.PLAYING, room().getStatus());
         assertEquals("Ván đã bắt đầu.", errorOf(() -> solo("Đến trễ")));
         assertThrows(GameException.class, () -> service.leave(host.code(), first.token()));

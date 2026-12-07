@@ -1,5 +1,15 @@
 {
   "maxPlayers": 35,
   "maxTeamSize": 4,
-  "minPlayersToStart": 2
+  "minPlayersToStart": 2,
+  "startingXu": 20,
+  "correctXu": 10,
+  "chapterCompleteXu": 10,
+  "correctNeeded": 3,
+  "timers": {
+    "question": 15,
+    "wrongLock": 6,
+    "chapterIntro": 6,
+    "review": 20
+  }
 }

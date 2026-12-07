@@ -1,0 +1,600 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Đạo đức là gốc",
+      "intro": "Cây phải có gốc, sông phải có nguồn.",
+      "questions": [
+        {
+          "id": "c1q1",
+          "text": "Theo tư tưởng Hồ Chí Minh, đạo đức có vị trí như thế nào đối với người cách mạng?",
+          "options": {
+            "A": "Là gốc, là nền tảng của người cách mạng",
+            "B": "Là yếu tố phụ, chỉ cần khi đã có tài",
+            "C": "Chỉ cần thiết đối với cán bộ lãnh đạo",
+            "D": "Quan trọng tuyệt đối nên không cần đến tài"
+          },
+          "correctKey": "A",
+          "explanation": "Hồ Chí Minh coi đạo đức là gốc, là nền tảng tinh thần của xã hội và của người cách mạng; đồng thời Người coi trọng cả đức và tài.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.1",
+          "verify": false
+        },
+        {
+          "id": "c1q2",
+          "text": "Hoàn thành câu: “Cũng như sông thì có nguồn mới có nước… Cây phải có gốc, không có gốc thì cây héo. Người cách mạng phải có ……, không có …… thì dù tài giỏi mấy cũng không lãnh đạo được nhân dân.”",
+          "options": {
+            "A": "trí tuệ",
+            "B": "đạo đức",
+            "C": "bản lĩnh",
+            "D": "kinh nghiệm"
+          },
+          "correctKey": "B",
+          "explanation": "Câu nói trong tác phẩm “Sửa đổi lối làm việc” (1947), khẳng định đạo đức là gốc của người cách mạng.",
+          "source": "Sửa đổi lối làm việc (1947)",
+          "verify": false
+        },
+        {
+          "id": "c1q3",
+          "text": "Hồ Chí Minh nói: “Có tài mà không có đức là người ……”",
+          "options": {
+            "A": "tầm thường",
+            "B": "đáng thương",
+            "C": "vô dụng",
+            "D": "khó thành công"
+          },
+          "correctKey": "C",
+          "explanation": "Vế đầy đủ: “Có tài mà không có đức là người vô dụng. Có đức mà không có tài thì làm việc gì cũng khó.” Đức và tài thống nhất, trong đó đức là gốc.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.1",
+          "verify": false
+        },
+        {
+          "id": "c1g",
+          "text": "Trong quan hệ giữa đức và tài, Hồ Chí Minh xác định yếu tố nào là gốc?",
+          "options": {
+            "A": "Tài",
+            "B": "Đức",
+            "C": "Cả hai ngang nhau, không có gốc",
+            "D": "Tùy hoàn cảnh"
+          },
+          "correctKey": "B",
+          "explanation": "Đức là gốc; tài và đức phải đi đôi với nhau.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.1",
+          "verify": false
+        },
+        {
+          "id": "c1n1",
+          "text": "Trong quan niệm của Hồ Chí Minh, đạo đức và tài năng có quan hệ như thế nào?",
+          "options": {
+            "A": "Thống nhất với nhau, trong đó đức là gốc",
+            "B": "Tách rời nhau, ai có gì dùng nấy",
+            "C": "Tài là gốc, đức chỉ bổ sung cho tài",
+            "D": "Có đức rồi thì không cần học để có tài"
+          },
+          "correctKey": "A",
+          "explanation": "Đức và tài, “hồng” và “chuyên” thống nhất với nhau, trong đó đức là gốc.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.1",
+          "verify": true
+        },
+        {
+          "id": "c1n2",
+          "text": "Theo tư tưởng Hồ Chí Minh, sức hấp dẫn của chủ nghĩa xã hội trước hết đến từ đâu?",
+          "options": {
+            "A": "Mức sống vật chất dồi dào ngay lập tức",
+            "B": "Những giá trị đạo đức cao đẹp của những người cộng sản",
+            "C": "Quy mô to lớn của các công trình",
+            "D": "Những khẩu hiệu tuyên truyền hay"
+          },
+          "correctKey": "B",
+          "explanation": "Sức hấp dẫn trước hết ở những giá trị đạo đức cao đẹp, ở phẩm chất của người cộng sản sống và chiến đấu cho lý tưởng.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.1",
+          "verify": true
+        },
+        {
+          "id": "c1n3",
+          "text": "Vì sao người cách mạng, nhất là người có chức quyền, càng phải coi trọng đạo đức?",
+          "options": {
+            "A": "Để được khen thưởng nhiều hơn",
+            "B": "Vì chỉ cấp dưới mới dễ mắc sai lầm",
+            "C": "Vì quyền lực dễ làm con người tha hóa nếu thiếu tu dưỡng",
+            "D": "Vì đạo đức thay thế được pháp luật"
+          },
+          "correctKey": "C",
+          "explanation": "Đảng cầm quyền, cán bộ nắm quyền lực nếu không tu dưỡng đạo đức rất dễ thoái hóa, biến chất.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.1",
+          "verify": true
+        },
+        {
+          "id": "c1n4",
+          "text": "Một cán bộ rất giỏi chuyên môn nhưng vụ lợi cá nhân. Theo tư tưởng Hồ Chí Minh, đánh giá nào đúng?",
+          "options": {
+            "A": "Chấp nhận được vì hiệu quả công việc là tất cả",
+            "B": "Chỉ đáng lo nếu bị người khác phát hiện",
+            "C": "Tài càng cao thì càng được phép ưu tiên lợi ích riêng",
+            "D": "Không đạt, vì tài không có đức làm gốc có thể gây hại cho dân"
+          },
+          "correctKey": "D",
+          "explanation": "Đức là gốc. Tài mà thiếu đức thì không phục vụ được nhân dân, thậm chí gây hại.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.1",
+          "verify": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Trung với nước, hiếu với dân",
+      "intro": "Trung với nước, hiếu với dân — phẩm chất bao trùm nhất.",
+      "questions": [
+        {
+          "id": "c2q1",
+          "text": "Theo giáo trình, tư tưởng Hồ Chí Minh nêu bao nhiêu chuẩn mực đạo đức cách mạng cơ bản?",
+          "options": {
+            "A": "3",
+            "B": "4",
+            "C": "5",
+            "D": "6"
+          },
+          "correctKey": "B",
+          "explanation": "Bốn chuẩn mực: Trung với nước, hiếu với dân; Cần, kiệm, liêm, chính, chí công vô tư; Thương yêu con người, sống có tình nghĩa; Tinh thần quốc tế trong sáng.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": false
+        },
+        {
+          "id": "c2q2",
+          "text": "Phẩm chất đạo đức nào được Hồ Chí Minh coi là quan trọng nhất, bao trùm nhất?",
+          "options": {
+            "A": "Cần, kiệm, liêm, chính",
+            "B": "Thương yêu con người",
+            "C": "Trung với nước, hiếu với dân",
+            "D": "Tinh thần quốc tế trong sáng"
+          },
+          "correctKey": "C",
+          "explanation": "Trung với nước, hiếu với dân là phẩm chất quan trọng nhất, bao trùm nhất.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": false
+        },
+        {
+          "id": "c2q3",
+          "text": "Biểu hiện nào thể hiện đúng tinh thần “hiếu với dân”?",
+          "options": {
+            "A": "Gần dân, tin dân, trọng dân, học dân, hiểu dân và có trách nhiệm với dân",
+            "B": "Ra lệnh cho dân và chỉ cần dân làm theo",
+            "C": "Chỉ quan tâm đến dân khi có việc cần",
+            "D": "Đứng ngoài để quan sát đời sống của dân"
+          },
+          "correctKey": "A",
+          "explanation": "Hiếu với dân là thương dân, tin dân, gần dân, học dân, hiểu dân, phục vụ nhân dân và có trách nhiệm với nhân dân.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c2g",
+          "text": "“Trung với nước” trong tư tưởng Hồ Chí Minh có nghĩa là gì?",
+          "options": {
+            "A": "Trung thành với một cá nhân lãnh đạo",
+            "B": "Trung thành với sự nghiệp dựng nước và giữ nước, đặt lợi ích của Tổ quốc lên trên hết",
+            "C": "Chỉ cần tham gia quân đội",
+            "D": "Chỉ cần làm tốt việc của gia đình mình"
+          },
+          "correctKey": "B",
+          "explanation": "Trung với nước là trung thành vô hạn với sự nghiệp dựng nước và giữ nước, đặt lợi ích của Đảng, của Tổ quốc, của cách mạng lên trên hết.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c2n1",
+          "text": "Hồ Chí Minh đã làm gì với khái niệm “trung, hiếu” trong đạo đức truyền thống?",
+          "options": {
+            "A": "Giữ nguyên nghĩa trung với vua, hiếu với cha mẹ",
+            "B": "Bác bỏ hoàn toàn vì đã lỗi thời",
+            "C": "Kế thừa và đưa vào nội dung mới: trung với nước, hiếu với dân",
+            "D": "Chỉ áp dụng cho quan hệ trong gia đình"
+          },
+          "correctKey": "C",
+          "explanation": "Người kế thừa khái niệm quen thuộc và đưa vào đó nội dung cách mạng, rộng lớn hơn.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c2n2",
+          "text": "Trong tư tưởng Hồ Chí Minh, đối với nhân dân, người cán bộ có vai trò gì?",
+          "options": {
+            "A": "Người phục vụ, có trách nhiệm trước nhân dân",
+            "B": "Người ban phát lợi ích cho nhân dân",
+            "C": "Người đứng trên để quyết định thay dân",
+            "D": "Người chỉ chịu trách nhiệm trước cấp trên"
+          },
+          "correctKey": "A",
+          "explanation": "Nước là của dân, dân là chủ; cán bộ là người phục vụ, có trách nhiệm với dân.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c2n3",
+          "text": "Là sinh viên, việc làm nào thể hiện rõ nhất tinh thần “trung với nước, hiếu với dân”?",
+          "options": {
+            "A": "Đăng thật nhiều khẩu hiệu yêu nước lên mạng",
+            "B": "Học tập, rèn luyện nghiêm túc và góp sức cho cộng đồng",
+            "C": "Chỉ quan tâm thành tích riêng, việc chung đã có người lo",
+            "D": "Chờ đến khi đi làm mới cần có trách nhiệm"
+          },
+          "correctKey": "B",
+          "explanation": "Trung, hiếu thể hiện bằng hành động cụ thể, gắn với trách nhiệm với đất nước và nhân dân.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c2n4",
+          "text": "Khi lợi ích cá nhân mâu thuẫn với lợi ích của Tổ quốc, người cách mạng cần làm gì?",
+          "options": {
+            "A": "Chọn bên nào có lợi cho mình hơn",
+            "B": "Tránh né để không phải quyết định",
+            "C": "Đặt lợi ích cá nhân trước để có sức phục vụ lâu dài",
+            "D": "Đặt lợi ích của Tổ quốc, của cách mạng lên trên hết"
+          },
+          "correctKey": "D",
+          "explanation": "Trung với nước đòi hỏi đặt lợi ích của Đảng, của Tổ quốc, của cách mạng lên trên hết.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Cần, kiệm, liêm, chính",
+      "intro": "Thiếu một đức, thì không thành người.",
+      "questions": [
+        {
+          "id": "c3q1",
+          "text": "Hoàn thành câu: “Người có bốn đức: Cần, Kiệm, Liêm, Chính. Thiếu một đức, thì ……”",
+          "options": {
+            "A": "khó làm việc lớn",
+            "B": "không thành người",
+            "C": "phải học thêm",
+            "D": "không được tin dùng"
+          },
+          "correctKey": "B",
+          "explanation": "“Trời có bốn mùa… Đất có bốn phương… Người có bốn đức: Cần, Kiệm, Liêm, Chính. Thiếu một mùa, thì không thành trời. Thiếu một phương, thì không thành đất. Thiếu một đức, thì không thành người.”",
+          "source": "Cần, kiệm, liêm, chính (1949)",
+          "verify": false
+        },
+        {
+          "id": "c3q2",
+          "text": "Theo Hồ Chí Minh, “Liêm” có nghĩa là gì?",
+          "options": {
+            "A": "Siêng năng, chăm chỉ lao động",
+            "B": "Tiết kiệm thời gian, tiền của",
+            "C": "Luôn tôn trọng của công và của dân, trong sạch, không tham lam",
+            "D": "Thẳng thắn, đứng đắn"
+          },
+          "correctKey": "C",
+          "explanation": "Liêm là trong sạch, không tham lam; luôn tôn trọng, giữ gìn của công và của dân. (B là Kiệm, A là Cần, D là Chính.)",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": false,
+          "shuffle": false
+        },
+        {
+          "id": "c3q3",
+          "text": "Tinh thần “chí công vô tư” được Hồ Chí Minh diễn đạt bằng ý nào?",
+          "options": {
+            "A": "Lo trước thiên hạ, vui sau thiên hạ",
+            "B": "Mình vì mình trước rồi mới vì người",
+            "C": "Việc công để người khác lo",
+            "D": "Ai làm nấy hưởng, không cần quan tâm người khác"
+          },
+          "correctKey": "A",
+          "explanation": "Chí công vô tư là đặt lợi ích chung lên trên, “lo trước thiên hạ, vui sau thiên hạ”, đối lập với chủ nghĩa cá nhân.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": false
+        },
+        {
+          "id": "c3g",
+          "text": "Hồ Chí Minh ví chủ nghĩa cá nhân như thứ gì?",
+          "options": {
+            "A": "Một liều thuốc bổ",
+            "B": "Một thứ vi trùng rất độc",
+            "C": "Một người bạn đồng hành",
+            "D": "Một động lực phát triển"
+          },
+          "correctKey": "B",
+          "explanation": "Chủ nghĩa cá nhân là “một thứ vi trùng rất độc”, sinh ra nhiều thứ bệnh như tham ô, lãng phí, quan liêu…; vì vậy phải kiên quyết chống.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c3n1",
+          "text": "Biểu hiện nào đúng với đức “Cần”?",
+          "options": {
+            "A": "Làm thật nhiều giờ, không cần kế hoạch",
+            "B": "Lao động siêng năng, có kế hoạch, sáng tạo, đạt năng suất cao",
+            "C": "Chỉ cố gắng khi có người kiểm tra",
+            "D": "Nhận hết việc về mình, không cho ai làm cùng"
+          },
+          "correctKey": "B",
+          "explanation": "Cần là lao động cần cù, siêng năng, có kế hoạch, sáng tạo, năng suất cao, tự lực, không lười biếng.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c3n2",
+          "text": "Hiểu thế nào cho đúng về đức “Kiệm”?",
+          "options": {
+            "A": "Không chi tiêu bất cứ khoản gì, kể cả việc cần thiết",
+            "B": "Chỉ tiết kiệm tiền của mình, của công thì thoải mái",
+            "C": "Tiết kiệm sức lao động, thời giờ, tiền của; không xa xỉ, không hoang phí",
+            "D": "Tiết kiệm là việc riêng của người nghèo"
+          },
+          "correctKey": "C",
+          "explanation": "Kiệm là tiết kiệm sức lao động, thời giờ, tiền của của dân, của nước và của bản thân. Kiệm không phải bủn xỉn.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c3n3",
+          "text": "Biểu hiện nào đúng với đức “Chính”?",
+          "options": {
+            "A": "Thẳng thắn, đứng đắn; không nịnh người trên, không khinh người dưới",
+            "B": "Luôn đồng ý với cấp trên để giữ hòa khí",
+            "C": "Nghiêm khắc với người khác, dễ dãi với bản thân",
+            "D": "Chỉ nói thật khi điều đó có lợi cho mình"
+          },
+          "correctKey": "A",
+          "explanation": "Chính là thẳng thắn, đứng đắn trong quan hệ với mình, với người và với việc.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c3n4",
+          "text": "Dùng xe cơ quan để đi việc riêng “một lần cho tiện” là vi phạm rõ nhất điều gì?",
+          "options": {
+            "A": "Không vi phạm gì nếu chỉ làm một lần",
+            "B": "Chỉ là thiếu đức Cần",
+            "C": "Chỉ là lỗi giao tiếp với đồng nghiệp",
+            "D": "Đức Liêm và tinh thần chí công vô tư"
+          },
+          "correctKey": "D",
+          "explanation": "Liêm là tôn trọng, giữ gìn của công và của dân, không vụ lợi dù là việc nhỏ.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Thương yêu con người",
+      "intro": "Sống với nhau có tình, có nghĩa.",
+      "questions": [
+        {
+          "id": "c4q1",
+          "text": "Theo Hồ Chí Minh, tình thương yêu con người trước hết dành cho ai?",
+          "options": {
+            "A": "Những người có địa vị cao",
+            "B": "Nhân dân lao động, những người nghèo khổ, bị áp bức",
+            "C": "Chỉ người thân trong gia đình",
+            "D": "Những người cùng quan điểm với mình"
+          },
+          "correctKey": "B",
+          "explanation": "Tình thương yêu của Hồ Chí Minh trước hết dành cho nhân dân lao động, người nghèo khổ, bị áp bức, bóc lột.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": false
+        },
+        {
+          "id": "c4q2",
+          "text": "Hoàn thành câu: “Hiểu chủ nghĩa Mác – Lênin là phải sống với nhau có ……”",
+          "options": {
+            "A": "kỷ luật",
+            "B": "tình có nghĩa",
+            "C": "trên có dưới",
+            "D": "lý có lẽ"
+          },
+          "correctKey": "B",
+          "explanation": "Hồ Chí Minh nhấn mạnh: phải sống với nhau có tình có nghĩa; thương yêu con người là sống có tình nghĩa.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c4q3",
+          "text": "Thương yêu con người theo đúng tinh thần Hồ Chí Minh là gì?",
+          "options": {
+            "A": "Bỏ qua, dung túng mọi khuyết điểm của người khác",
+            "B": "Chỉ giúp đỡ khi mình có lợi",
+            "C": "Nghiêm khắc với mình, độ lượng với người, giúp nhau sửa chữa khuyết điểm",
+            "D": "Chỉ thương những người tốt với mình"
+          },
+          "correctKey": "C",
+          "explanation": "Thương yêu con người không phải dung túng sai lầm, mà là nghiêm với mình, rộng lượng với người và giúp nhau tiến bộ.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": false
+        },
+        {
+          "id": "c4g",
+          "text": "Hành động nào thể hiện tinh thần thương yêu con người?",
+          "options": {
+            "A": "Lấy phần của người yếu thế để mình mạnh hơn",
+            "B": "Giúp đỡ người đang gặp khó khăn",
+            "C": "Làm ngơ trước khó khăn của người khác",
+            "D": "Chê bai khuyết điểm của người khác"
+          },
+          "correctKey": "B",
+          "explanation": "Thương yêu con người thể hiện qua hành động giúp đỡ, chia sẻ với người gặp khó khăn.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": false
+        },
+        {
+          "id": "c4n1",
+          "text": "Theo Hồ Chí Minh, đối với người từng mắc sai lầm nhưng muốn sửa chữa, nên có thái độ nào?",
+          "options": {
+            "A": "Xa lánh để giữ mình trong sạch",
+            "B": "Độ lượng, giúp họ nhận ra và sửa chữa để tiến bộ",
+            "C": "Nhắc lại lỗi cũ thường xuyên để họ nhớ",
+            "D": "Bỏ qua, coi như không có gì xảy ra"
+          },
+          "correctKey": "B",
+          "explanation": "Tình thương yêu con người là rộng lượng và nâng con người lên, không dung túng cũng không vùi dập.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c4n2",
+          "text": "Tình thương yêu con người trong tư tưởng Hồ Chí Minh được thể hiện chủ yếu ở đâu?",
+          "options": {
+            "A": "Ở lời nói hay trong các dịp lễ",
+            "B": "Ở việc cho tiền là đủ",
+            "C": "Ở hành động cụ thể trong quan hệ hằng ngày với mọi người",
+            "D": "Ở cảm xúc trong lòng, không cần biểu hiện"
+          },
+          "correctKey": "C",
+          "explanation": "Thương yêu con người phải thể hiện bằng việc làm cụ thể trong đời sống hằng ngày.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c4n3",
+          "text": "Trong phê bình đồng đội, cách làm nào đúng tinh thần “sống có tình, có nghĩa”?",
+          "options": {
+            "A": "Phê bình chân thành, đúng việc, nhằm giúp bạn tiến bộ",
+            "B": "Im lặng để không mất lòng nhau",
+            "C": "Phê bình gay gắt trước đông người cho bạn sợ",
+            "D": "Chỉ khen, còn khuyết điểm thì nói sau lưng"
+          },
+          "correctKey": "A",
+          "explanation": "Có tình nghĩa là giúp nhau tiến bộ: góp ý thẳng thắn nhưng tôn trọng con người.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c4n4",
+          "text": "Yêu cầu nào đúng khi nói về nghiêm khắc và độ lượng?",
+          "options": {
+            "A": "Độ lượng với mình, nghiêm khắc với người",
+            "B": "Nghiêm khắc như nhau và không bao giờ tha thứ",
+            "C": "Dễ dãi như nhau để ai cũng vui",
+            "D": "Nghiêm khắc với mình, rộng rãi, độ lượng với người"
+          },
+          "correctKey": "D",
+          "explanation": "Người cách mạng tự đòi hỏi cao ở mình và có lòng bao dung với người khác.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Nêu gương & tu dưỡng",
+      "intro": "Ngọc càng mài càng sáng, vàng càng luyện càng trong.",
+      "questions": [
+        {
+          "id": "c5q1",
+          "text": "Nguyên tắc nào KHÔNG thuộc ba nguyên tắc xây dựng đạo đức cách mạng theo Hồ Chí Minh?",
+          "options": {
+            "A": "Nói đi đôi với làm, phải nêu gương về đạo đức",
+            "B": "Xây đi đôi với chống",
+            "C": "Phải tu dưỡng đạo đức suốt đời",
+            "D": "Học thuộc các chuẩn mực là đủ"
+          },
+          "correctKey": "D",
+          "explanation": "Ba nguyên tắc: Nói đi đôi với làm, phải nêu gương; Xây đi đôi với chống; Phải tu dưỡng đạo đức suốt đời. Đạo đức phải được thực hành, không chỉ học thuộc.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.3",
+          "verify": false
+        },
+        {
+          "id": "c5q2",
+          "text": "Hoàn thành câu: “Một tấm gương sống còn có giá trị hơn ……”",
+          "options": {
+            "A": "mười lời khen ngợi",
+            "B": "một trăm bài diễn văn tuyên truyền",
+            "C": "nghìn trang sách",
+            "D": "mọi phần thưởng"
+          },
+          "correctKey": "B",
+          "explanation": "Câu nói nhấn mạnh nguyên tắc nói đi đôi với làm, nêu gương về đạo đức.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.3",
+          "verify": false
+        },
+        {
+          "id": "c5q3",
+          "text": "Câu “ngọc càng mài càng sáng, vàng càng luyện càng trong” minh họa cho nguyên tắc nào?",
+          "options": {
+            "A": "Xây đi đôi với chống",
+            "B": "Nói đi đôi với làm",
+            "C": "Phải tu dưỡng đạo đức suốt đời",
+            "D": "Tinh thần quốc tế trong sáng"
+          },
+          "correctKey": "C",
+          "explanation": "“Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong.”",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.3",
+          "verify": false
+        },
+        {
+          "id": "c5g",
+          "text": "Theo Hồ Chí Minh, việc tu dưỡng đạo đức cần được thực hiện như thế nào?",
+          "options": {
+            "A": "Chỉ cần khi còn đi học",
+            "B": "Kiên trì, thường xuyên, suốt đời; thời tuổi trẻ đặc biệt quan trọng",
+            "C": "Khi nào mắc lỗi mới cần",
+            "D": "Chỉ cần một lần là đủ"
+          },
+          "correctKey": "B",
+          "explanation": "Tu dưỡng đạo đức như một cuộc cách mạng trường kỳ, gian khổ, phải kiên trì, thường xuyên, suốt đời.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.3",
+          "verify": false
+        },
+        {
+          "id": "c5n1",
+          "text": "Nội dung nào thuộc chuẩn mực “tinh thần quốc tế trong sáng”?",
+          "options": {
+            "A": "Chỉ quan tâm đến lợi ích của dân tộc mình",
+            "B": "Đoàn kết với nhân dân các nước vì hòa bình, độc lập dân tộc, dân chủ và tiến bộ xã hội",
+            "C": "Làm theo mọi yêu cầu của nước lớn",
+            "D": "Coi dân tộc mình cao hơn các dân tộc khác"
+          },
+          "correctKey": "B",
+          "explanation": "Tinh thần quốc tế trong sáng là đoàn kết với nhân dân thế giới vì hòa bình, độc lập dân tộc, dân chủ và tiến bộ xã hội.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c5n2",
+          "text": "Tinh thần quốc tế trong sáng đòi hỏi phải chống lại điều gì?",
+          "options": {
+            "A": "Việc học ngoại ngữ và văn hóa nước ngoài",
+            "B": "Mọi hình thức hợp tác với nước khác",
+            "C": "Chủ nghĩa dân tộc hẹp hòi, tư tưởng sô-vanh, bành trướng, bá quyền",
+            "D": "Lòng yêu nước chân chính"
+          },
+          "correctKey": "C",
+          "explanation": "Tinh thần quốc tế trong sáng gắn với yêu nước chân chính, chống hẹp hòi, sô-vanh, bành trướng, bá quyền.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.2",
+          "verify": true
+        },
+        {
+          "id": "c5n3",
+          "text": "Trong nguyên tắc “xây đi đôi với chống”, cách hiểu nào đúng?",
+          "options": {
+            "A": "Vừa bồi dưỡng cái tốt vừa chống cái xấu, lấy xây làm nhiệm vụ chủ yếu và lâu dài",
+            "B": "Chỉ cần chống cái xấu thì cái tốt tự có",
+            "C": "Chỉ nêu gương tốt, tránh nói đến cái xấu",
+            "D": "Xây và chống là hai việc làm ở hai thời kỳ tách rời"
+          },
+          "correctKey": "A",
+          "explanation": "Xây đi đôi với chống: muốn xây phải chống, chống nhằm mục đích xây; xây là nhiệm vụ chủ yếu, lâu dài.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.3",
+          "verify": true
+        },
+        {
+          "id": "c5n4",
+          "text": "Vì sao “nói đi đôi với làm” được coi trọng trong rèn luyện đạo đức?",
+          "options": {
+            "A": "Vì nói nhiều sẽ khiến người khác tin",
+            "B": "Vì chỉ cần cấp dưới làm, người đứng đầu chỉ cần nói",
+            "C": "Vì làm xong rồi thì không cần giải thích",
+            "D": "Vì lời nói không kèm việc làm dễ thành đạo đức giả, làm mất niềm tin"
+          },
+          "correctKey": "D",
+          "explanation": "Nói đi đôi với làm, nêu gương là nguyên tắc cơ bản; nói một đàng làm một nẻo làm mất niềm tin của nhân dân.",
+          "source": "Giáo trình TT HCM, Chương VI, mục II.3",
+          "verify": true
+        }
+      ]
+    }
+  ]
+}
