@@ -1,0 +1,13 @@
+server:
+  port: 8090
+  address: 0.0.0.0
+
+spring:
+  application:
+    name: dao-duc-game
+
+game:
+  # Link công khai (Cloudflare Tunnel). Để trống khi chỉ chạy trong mạng nội bộ.
+  public-url: ""
+  # true = bật trang kiểm thử có hiện Đức (dùng từ mốc 3). Luôn để false khi chơi thật.
+  debug: false

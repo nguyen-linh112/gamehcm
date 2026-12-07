@@ -1,0 +1,12 @@
+# Build và thư viện tải về
+BE/target/
+FE/node_modules/
+FE/dist/
+BE/src/main/resources/static/
+
+# Máy cá nhân
+.claude/
+*.log
+.idea/
+.vscode/
+*.iml

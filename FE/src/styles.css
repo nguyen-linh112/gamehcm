@@ -1,0 +1,116 @@
+:root {
+  --red: #b63336;
+  --dark-red: #8e1f22;
+  --yellow: #f4dc71;
+  --cream: #fffef6;
+  --text: #4a4a4a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  color: var(--text);
+  /* ngôi sao vàng mờ làm họa tiết nền */
+  background: var(--cream)
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><path fill='%23f4dc71' fill-opacity='.35' d='M40 22l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1zM120 102l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'/></svg>");
+}
+
+h1, h2, h3 { color: var(--dark-red); line-height: 1.25; text-wrap: balance; }
+h2 { margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+.page {
+  min-height: 100dvh;
+  padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.game-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(30px, 5vw, 60px);
+  text-align: center;
+}
+
+/* khung viền kiểu tem thư */
+.stamp {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  background: #fff;
+  border: 3px dashed var(--red);
+  outline: 6px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(142, 31, 34, 0.12);
+}
+
+.center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.muted { color: #6b6b6b; }
+
+.hero { text-align: center; margin-top: 24px; }
+.hero-kicker { margin: 0 0 8px; font-weight: 600; color: var(--red); }
+.home-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; width: 100%; max-width: 920px; margin-top: 16px; }
+.home-choices .stamp { flex: 1 1 320px; display: flex; flex-direction: column; justify-content: space-between; }
+
+.code-input, .code-input input { text-align: center; letter-spacing: 0.3em; font-weight: 800; text-transform: uppercase; }
+
+.dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.dot-large { width: 36px; height: 36px; margin-bottom: 8px; }
+.pin { font-size: 56px; font-weight: 800; letter-spacing: 0.2em; color: var(--red); margin: 0; font-variant-numeric: tabular-nums; }
+.mates { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.mates li { padding: 4px 12px; border-radius: 999px; background: #fbf3cf; font-weight: 600; }
+
+.connection-banner {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  padding: 10px;
+  text-align: center;
+  font-weight: 600;
+  background: var(--yellow);
+  color: var(--dark-red);
+}
+
+/* ===== màn chiếu ===== */
+.host-lobby { display: flex; flex-wrap: wrap; gap: 40px; width: 100%; max-width: 1800px; align-items: flex-start; justify-content: center; }
+.join-panel { max-width: 460px; flex: 0 1 460px; text-align: center; }
+.qr { width: 100%; max-width: 340px; height: auto; }
+.room-code { margin: 8px 0; font-size: clamp(64px, 7vw, 120px); line-height: 1; font-weight: 800; color: var(--red); letter-spacing: 0.06em; }
+.join-url { font-size: 18px; word-break: break-all; }
+.roster { flex: 1 1 560px; min-width: 0; }
+.roster-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.roster-head h2 { font-size: 32px; margin: 0; }
+.start-button { height: 56px; padding: 0 48px; font-size: 24px; font-weight: 800; }
+.player-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px 10px 14px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-size: 20px;
+  font-weight: 600;
+  animation: pop-in 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.player-card.offline { opacity: 0.45; }
+.player-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.team-block { border: 2px solid; border-radius: 12px; padding: 12px 16px 0; margin-top: 12px; background: rgba(255, 255, 255, 0.6); }
+.team-block h3 { margin: 0; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-card { animation: none; }
+}

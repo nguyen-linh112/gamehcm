@@ -1,0 +1,73 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { createStompClient } from '../api/stomp.js';
+import { getRole } from '../api/http.js';
+
+/**
+ * Nối WebSocket cho một phòng.
+ * onError: câu lỗi server trả về. onInvalid: token không còn dùng được (phòng đã mất, bị mời ra).
+ */
+export default function useRoomSocket(code, token, { onError, onInvalid } = {}) {
+  const [publicState, setPublicState] = useState(null);
+  const [privateState, setPrivateState] = useState(null);
+  const [connected, setConnected] = useState(false);
+  const clientRef = useRef(null);
+  const handlers = useRef({});
+  handlers.current = { onError, onInvalid };
+
+  useEffect(() => {
+    setPublicState(null);
+    setPrivateState(null);
+    if (!token) return undefined;
+
+    let stopped = false;
+    const client = createStompClient(token);
+    clientRef.current = client;
+    const body = (frame) => JSON.parse(frame.body);
+
+    client.onConnect = () => {
+      setConnected(true);
+      client.subscribe(`/topic/room/${code}/public`, (f) => setPublicState(body(f)));
+      client.subscribe('/user/queue/private', (f) => setPrivateState(body(f)));
+      client.subscribe('/user/queue/errors', (f) => handlers.current.onError?.(body(f).message));
+      client.publish({ destination: `/app/room/${code}/sync` });
+    };
+
+    client.onWebSocketClose = () => {
+      if (stopped) return;
+      setConnected(false);
+      // Mất mạng thì cứ thử lại; chỉ bỏ cuộc khi server nói token không còn hiệu lực
+      getRole(code, token).catch((error) => {
+        const status = error?.response?.status;
+        if (!stopped && (status === 401 || status === 404)) {
+          client.deactivate();
+          handlers.current.onInvalid?.();
+        }
+      });
+    };
+
+    client.activate();
+    return () => {
+      stopped = true;
+      setConnected(false);
+      client.deactivate();
+    };
+  }, [code, token]);
+
+  const send = useCallback(
+    (path, payload) => {
+      const client = clientRef.current;
+      if (!client?.connected) {
+        handlers.current.onError?.('Đang mất kết nối, thử lại sau.');
+        return;
+      }
+      client.publish({
+        destination: `/app/room/${code}${path}`,
+        body: payload ? JSON.stringify(payload) : undefined,
+        headers: { 'content-type': 'application/json' },
+      });
+    },
+    [code],
+  );
+
+  return { publicState, privateState, connected, send };
+}
