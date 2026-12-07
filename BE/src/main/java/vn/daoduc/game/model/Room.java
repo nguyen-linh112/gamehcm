@@ -28,6 +28,11 @@ public class Room {
     // Chặng đã báo "có dấu hiệu thất thoát" (chỉ báo một lần mỗi chặng)
     private final Set<Integer> leakReported = new HashSet<>();
 
+    // Màn kết: kết quả đã tính, màn đang lật, và các dòng "chốt sổ" (quỹ, tố cáo)
+    private final List<ClosingNote> closingNotes = new ArrayList<>();
+    public FinalResult finalResult;
+    public FinalStage revealStage;
+
     // Đồng hồ tổng của ván (epoch millis)
     public long startedAt;
     public long pausedAt;
@@ -40,6 +45,17 @@ public class Room {
     }
 
     public record Announcement(int seq, String text) {
+    }
+
+    public record ClosingNote(boolean good, String text) {
+    }
+
+    public void addClosingNote(boolean good, String text) {
+        closingNotes.add(new ClosingNote(good, text));
+    }
+
+    public List<ClosingNote> getClosingNotes() {
+        return closingNotes;
     }
 
     public void announce(String text) {

@@ -34,11 +34,13 @@ public class Settlement {
         if (moral.pledgeBroken) {
             wallet.addDuc(config.pledge().broken());
             wallet.record(moral.pledgeChapter, "PLEDGE_BROKEN",
-                    "Phá cam kết “" + moral.pledge.label() + "”", 0, config.pledge().broken());
+                    "Phá cam kết “" + moral.pledge.label() + "”", 0, config.pledge().broken(),
+                    moral.pledge.label(), null);
         } else if (finishedChapter) {
             wallet.addDuc(config.pledge().kept());
             wallet.record(moral.pledgeChapter, "PLEDGE_KEPT",
-                    "Giữ cam kết “" + moral.pledge.label() + "”", 0, config.pledge().kept());
+                    "Giữ cam kết “" + moral.pledge.label() + "”", 0, config.pledge().kept(),
+                    moral.pledge.label(), null);
         }
         moral.pledge = null;
     }
@@ -83,10 +85,10 @@ public class Settlement {
                 player.getProgress().wallet.addOpen(round.reward());
                 player.getProgress().wallet.record(chapter, "BRIDGE_BUILT", "Cầu xây xong", round.reward(), 0);
             }
-            room.announce("Cầu chặng " + chapter + " đã xây xong! Quỹ " + pot + "/" + goal + " Xu.");
+            room.addClosingNote(true, "Cầu chặng " + chapter + " đã xây xong! Quỹ " + pot + "/" + goal + " Xu.");
             return;
         }
-        room.announce("Cầu chặng " + chapter + " không xây xong. Quỹ " + pot + "/" + goal + " Xu.");
+        room.addClosingNote(false, "Cầu chặng " + chapter + " không xây xong. Quỹ " + pot + "/" + goal + " Xu.");
         // Góp đủ mà vẫn thiếu: cầu hỏng vì bị rút ruột, người rút bị trừ thêm
         if (contributed >= goal) {
             for (Player player : joined) {
@@ -115,13 +117,15 @@ public class Settlement {
                     wallet.pay(rule.wrongXu());
                     wallet.addDuc(rule.ducWrong());
                     wallet.record(chapter, "ACCUSE_WRONG", "Tố sai " + target.getName(),
-                            -rule.wrongXu(), rule.ducWrong());
+                            -rule.wrongXu(), rule.ducWrong(), target.getName(), null);
+                    room.addClosingNote(false, accuser.getName() + " tố sai " + target.getName() + ".");
                     continue;
                 }
                 wallet.addOpen(rule.rewardXu());
                 wallet.addDuc(rule.ducRight());
                 wallet.record(chapter, "ACCUSE_RIGHT", "Tố đúng " + target.getName(),
-                        rule.rewardXu(), rule.ducRight());
+                        rule.rewardXu(), rule.ducRight(), target.getName(), null);
+                room.addClosingNote(true, accuser.getName() + " tố đúng " + target.getName() + ".");
                 if (punished.add(target.getId())) {
                     target.getProgress().wallet.pay(rule.penaltyXu());
                     target.getProgress().wallet.addDuc(rule.ducCaught());

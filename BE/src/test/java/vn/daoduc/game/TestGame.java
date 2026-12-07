@@ -18,6 +18,9 @@ import vn.daoduc.game.model.Wallet;
 import vn.daoduc.game.service.ActionViewBuilder;
 import vn.daoduc.game.service.AntiLeave;
 import vn.daoduc.game.service.ContentBank;
+import vn.daoduc.game.service.FinalViewBuilder;
+import vn.daoduc.game.service.Recap;
+import vn.daoduc.game.service.Scoring;
 import vn.daoduc.game.service.GameEngine;
 import vn.daoduc.game.service.Journey;
 import vn.daoduc.game.service.MoralActions;
@@ -45,6 +48,7 @@ class TestGame {
     final ContentBank content;
     final ViewMapper views;
     final GameEngine engine;
+    final Scoring scoring;
     final RoomService rooms;
     final CreateRoomResponse host;
 
@@ -58,11 +62,13 @@ class TestGame {
         }
         Random random = new Random(1);
         Journey journey = new Journey(bank);
-        views = new ViewMapper(config, bank, journey, clock, new ActionViewBuilder(config, content));
+        views = new ViewMapper(config, bank, journey, clock, new ActionViewBuilder(config, content),
+                new FinalViewBuilder(config));
         StateBroadcaster broadcaster = new StateBroadcaster(messaging, views);
+        scoring = new Scoring(config, journey, new Recap(config));
         engine = new GameEngine(registry, broadcaster, clock, bank, journey, config,
                 new MoralActions(config, content, random), new Settlement(config),
-                new AntiLeave(config, clock, broadcaster, journey), random);
+                new AntiLeave(config, clock, broadcaster, journey), scoring, random);
         rooms = new RoomService(registry, broadcaster, config, engine);
         host = rooms.createRoom();
     }

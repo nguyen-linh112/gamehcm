@@ -5,6 +5,7 @@ import org.springframework.messaging.handler.annotation.MessageExceptionHandler;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.simp.annotation.SendToUser;
 import org.springframework.stereotype.Controller;
+import vn.daoduc.game.dto.RevealRequest;
 import vn.daoduc.game.dto.ActionRequest;
 import vn.daoduc.game.dto.AnswerRequest;
 import vn.daoduc.game.dto.AwayRequest;
@@ -59,6 +60,11 @@ public class GameWsController {
     @MessageMapping("/room/{code}/host/end")
     public void end(@DestinationVariable String code, Principal principal) {
         engine.end(code, principal.getName());
+    }
+
+    @MessageMapping("/room/{code}/host/reveal")
+    public void reveal(@DestinationVariable String code, RevealRequest request, Principal principal) {
+        engine.reveal(code, principal.getName(), request.stage());
     }
 
     @MessageMapping("/room/{code}/next")

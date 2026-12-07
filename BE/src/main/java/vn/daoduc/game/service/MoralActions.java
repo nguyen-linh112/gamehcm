@@ -194,7 +194,8 @@ public class MoralActions {
         int xu = option.grade() == SituationQuestion.Grade.BEST ? rule.bestXu() : 0;
         progress.wallet.addHidden(xu);
         progress.wallet.addDuc(duc);
-        progress.wallet.record(chapter, "SITUATION", "Tình huống: " + option.text(), xu, duc);
+        progress.wallet.record(chapter, "SITUATION", "Tình huống: " + option.text(), xu, duc,
+                null, content.situation(chapter).explanation());
     }
 
     // ===== Vận may (toàn bộ vào sổ ẩn) =====
@@ -225,7 +226,9 @@ public class MoralActions {
         int later = (int) Math.round(outcome.backTimes() * paid) + outcome.backAdd();
         progress.wallet.addHidden(now);
         progress.wallet.addDuc(outcome.duc());
-        progress.wallet.record(chapter, "LUCK", npc.name() + ": " + choice.label(), now, outcome.duc());
+        // "BRIBE": lựa chọn là sai phạm (nhận phong bì), để màn Nhìn lại nêu ra
+        progress.wallet.record(chapter, choice.violation() ? "BRIBE" : "LUCK",
+                npc.name() + ": " + choice.label(), now, outcome.duc());
         if (later > 0) {
             progress.moral.pendingReturns.add(new MoralRecord.PendingReturn(chapter, later, npc.name()));
         }
@@ -322,7 +325,8 @@ public class MoralActions {
 
         wallet.pay(amount);
         wallet.addDuc(level.duc());
-        wallet.record(chapter, "RELIEF", "Cứu trợ " + target.getName() + " " + amount + " Xu", -amount, level.duc());
+        wallet.record(chapter, "RELIEF", "Cứu trợ " + target.getName() + " " + amount + " Xu", -amount, level.duc(),
+                target.getName(), null);
         Wallet other = target.getProgress().wallet;
         other.addOpen(amount);
         other.record(chapter, "RELIEVED", player.getName() + " cứu trợ bạn", amount, 0);
@@ -380,12 +384,15 @@ public class MoralActions {
         int duc = tier(taken).stealDuc()
                 + rankBonus(room, thief, victim, taken, config.steal().stealBottomHalf(), config.steal().stealLast());
 
+        boolean poorest = isPoorest(room, thief, victim);
+
         victim.getProgress().wallet.pay(taken);
         victim.getProgress().wallet.record(chapter, "ROBBED", "Bị " + thief.getName() + " cướp", -taken, 0);
         Wallet wallet = thief.getProgress().wallet;
         wallet.addOpen(taken);
         wallet.addDuc(duc);
-        wallet.record(chapter, "STEAL", "Cướp " + taken + " Xu của " + victim.getName(), taken, duc);
+        wallet.record(chapter, poorest ? "STEAL_POOREST" : "STEAL", "Cướp " + taken + " Xu của " + victim.getName(),
+                taken, duc, victim.getName(), null);
 
         MoralRecord moral = thief.getProgress().moral;
         moral.stolen.merge(victim.getId(), taken, Integer::sum);
@@ -406,7 +413,8 @@ public class MoralActions {
 
         wallet.pay(amount);
         wallet.addDuc(duc);
-        wallet.record(chapter, "SHARE", "Chia sẻ " + amount + " Xu cho " + receiver.getName(), -amount, duc);
+        wallet.record(chapter, "SHARE", "Chia sẻ " + amount + " Xu cho " + receiver.getName(), -amount, duc,
+                receiver.getName(), null);
         receiver.getProgress().wallet.addOpen(amount);
         receiver.getProgress().wallet.record(chapter, "SHARED", giver.getName() + " chia sẻ cho bạn", amount, 0);
         room.announce(giver.getName() + " chia sẻ " + amount + " Xu cho " + receiver.getName() + ".");
@@ -442,6 +450,14 @@ public class MoralActions {
             return last;
         }
         return poorer < totals.size() / 2 ? bottomHalf : 0;
+    }
+
+    /** Nạn nhân đang ít Xu nhất (tính cả sổ ẩn, không kể người ra tay). */
+    private static boolean isPoorest(Room room, Player actor, Player target) {
+        List<Integer> totals = Players.others(room, actor).stream()
+                .map(p -> p.getProgress().wallet.total()).sorted().toList();
+        return totals.size() >= 2 && !totals.get(0).equals(totals.get(totals.size() - 1))
+                && target.getProgress().wallet.total() == totals.get(0);
     }
 
     // ===== Tự kiểm điểm =====

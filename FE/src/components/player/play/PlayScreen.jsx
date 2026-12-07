@@ -7,6 +7,7 @@ import ChapterIntro from './ChapterIntro.jsx';
 import QuestionScreen from './QuestionScreen.jsx';
 import Review from './Review.jsx';
 import LeaveGate from './LeaveGate.jsx';
+import MyResult from './MyResult.jsx';
 import {
   AccuseScreen,
   LuckScreen,
@@ -53,7 +54,8 @@ export default function PlayScreen({ me, status, send }) {
   // Thông báo riêng: bị cướp, được cứu trợ...
   const noticeSeq = play.notice?.seq;
   useEffect(() => {
-    if (!noticeSeq) return;
+    // Ván đã kết thúc thì không bật lại thông báo cũ khi mở lại trang
+    if (!noticeSeq || status === 'ENDED') return;
     message.info(play.notice.text, 5);
     navigator.vibrate?.(200);
   }, [noticeSeq]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -62,12 +64,14 @@ export default function PlayScreen({ me, status, send }) {
   const ActionScreen = ACTION_SCREENS[play.step];
 
   let body;
-  if (status === 'ENDED') {
+  if (status === 'ENDED' && me.result) {
+    body = <MyResult result={me.result} />;
+  } else if (status === 'ENDED') {
     body = (
       <section className="stamp center">
         <h2>Trò chơi đã kết thúc</h2>
         <p>{play.step === 'FINISHED' ? 'Bạn đã đi hết 5 chặng.' : `Bạn dừng ở chặng ${Math.max(play.chapter, 1)}.`}</p>
-        <p>Xem bảng xếp hạng trên màn chiếu.</p>
+        <p>Nhìn lên màn chiếu để xem lật kết quả. Kết quả của riêng bạn sẽ hiện ở đây sau đó.</p>
       </section>
     );
   } else if (play.ejected) {
@@ -106,9 +110,12 @@ export default function PlayScreen({ me, status, send }) {
           {play.pledge && <small>Đã cam kết: {play.pledge.toLowerCase()}</small>}
         </span>
         <span className="player-chapter">{play.chapter > 0 && `Chặng ${play.chapter}`}</span>
-        <span className="xu" key={play.xu}>
-          {play.xu} Xu
-        </span>
+        {/* đã có kết quả cuối thì bỏ số Xu công khai, tránh nhầm với điểm cuối */}
+        {!me.result && (
+          <span className="xu" key={play.xu}>
+            {play.xu} Xu
+          </span>
+        )}
       </header>
       {body}
       {status === 'PLAYING' && mustStay && (

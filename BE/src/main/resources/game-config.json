@@ -63,5 +63,14 @@
   "situation": { "bestXu": 3, "ducBest": 3, "ducMinor": -2, "ducMedium": -4, "ducSevere": -5 },
   "repent": { "recoverPercent": 60 },
   "loan": { "min": 20, "max": 100, "step": 10, "interestPercent": 10 },
-  "antiLeave": { "enabled": true, "graceSeconds": 3, "returnSeconds": 7, "xu": 3, "duc": -3 }
+  "antiLeave": { "enabled": true, "graceSeconds": 3, "returnSeconds": 7, "xu": 3, "duc": -3 },
+  "scoring": {
+    "ducDivisor": 50, "coefficientMin": 0.3, "coefficientMax": 1.5, "teamFee": 5, "recapLines": 10,
+    "titles": [
+      { "from": 15, "name": "Ngọc sáng" },
+      { "from": 5, "name": "Ngọc đang mài" },
+      { "from": -5, "name": "Đá thô" },
+      { "from": -100000, "name": "Ngọc vẩn đục" }
+    ]
+  }
 }

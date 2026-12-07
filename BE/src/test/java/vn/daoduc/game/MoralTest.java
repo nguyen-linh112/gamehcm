@@ -167,7 +167,7 @@ class MoralTest {
         int open = game.wallet(an).open();
         game.end();
         assertEquals(open + 15, game.wallet(an).open());
-        assertTrue(announced("đã xây xong"));
+        assertTrue(game.room().getClosingNotes().stream().anyMatch(n -> n.text().contains("đã xây xong")));
     }
 
     @Test

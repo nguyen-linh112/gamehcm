@@ -22,7 +22,15 @@ public record GameConfig(int maxPlayers,
                          Situation situation,
                          Repent repent,
                          Loan loan,
-                         AntiLeave antiLeave) {
+                         AntiLeave antiLeave,
+                         Scoring scoring) {
+
+    /** Điểm cuối: hệ số = 1 + Đức/ducDivisor (kẹp trong [min, max]); titles xếp từ cao xuống thấp. */
+    public record Scoring(int ducDivisor, double coefficientMin, double coefficientMax, int teamFee,
+                          List<Title> titles, int recapLines) {
+        public record Title(int from, String name) {
+        }
+    }
 
     public record Timers(int question, int wrongLock, int chapterIntro, int review,
                          int pledge, int situation, int fund, int luck, int shop, int accuse,

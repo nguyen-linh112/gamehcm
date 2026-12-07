@@ -7,9 +7,10 @@ public record PrivateStateDto(String playerId,
                               String teamName,
                               String teamPin,
                               boolean removed,
-                              PlayView play) {
+                              PlayView play,
+                              FinalViews.Mine result) {
 
     public static PrivateStateDto removedNotice() {
-        return new PrivateStateDto(null, null, null, null, null, true, null);
+        return new PrivateStateDto(null, null, null, null, null, true, null, null);
     }
 }

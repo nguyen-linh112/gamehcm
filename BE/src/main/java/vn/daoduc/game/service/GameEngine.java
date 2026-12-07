@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import vn.daoduc.game.config.GameConfig;
 import vn.daoduc.game.dto.ActionRequest;
 import vn.daoduc.game.model.AnswerRecord;
+import vn.daoduc.game.model.FinalStage;
 import vn.daoduc.game.model.LastResult;
 import vn.daoduc.game.model.Player;
 import vn.daoduc.game.model.PlayerProgress;
@@ -17,6 +18,7 @@ import vn.daoduc.game.model.StepType;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
@@ -41,11 +43,12 @@ public class GameEngine {
     private final MoralActions moral;
     private final Settlement settlement;
     private final AntiLeave antiLeave;
+    private final Scoring scoring;
     private final Random random;
 
     public GameEngine(RoomRegistry registry, StateBroadcaster broadcaster, GameScheduler scheduler,
                       QuestionBank bank, Journey journey, GameConfig config, MoralActions moral,
-                      Settlement settlement, AntiLeave antiLeave, Random random) {
+                      Settlement settlement, AntiLeave antiLeave, Scoring scoring, Random random) {
         this.registry = registry;
         this.broadcaster = broadcaster;
         this.scheduler = scheduler;
@@ -55,6 +58,7 @@ public class GameEngine {
         this.moral = moral;
         this.settlement = settlement;
         this.antiLeave = antiLeave;
+        this.scoring = scoring;
         this.random = random;
     }
 
@@ -148,7 +152,28 @@ public class GameEngine {
                 progress.locked = false;
                 progress.loanPending = false;
             }
+            // Chụp hai sổ TRƯỚC khi chốt quỹ, tố cáo: màn kết lật lần lượt từng lớp
+            Map<String, Scoring.Snapshot> before = scoring.snapshot(room);
             settlement.settleGame(room);
+            room.finalResult = scoring.compute(room, before);
+            room.revealStage = FinalStage.XU;
+            room.touch();
+            broadcaster.broadcast(room);
+        }
+    }
+
+    /** Màn kết: người dẫn lật sang màn kế tiếp. Chỉ đi từng bước một, bấm đúp không nhảy cóc. */
+    public void reveal(String code, String token, FinalStage target) {
+        Room room = requireRoom(code);
+        synchronized (room) {
+            requireHost(room, token);
+            if (room.getStatus() != RoomStatus.ENDED) {
+                throw conflict("Trò chơi chưa kết thúc.");
+            }
+            if (target == null || target.ordinal() != room.revealStage.ordinal() + 1) {
+                return;
+            }
+            room.revealStage = target;
             room.touch();
             broadcaster.broadcast(room);
         }
@@ -405,6 +430,7 @@ public class GameEngine {
             gained += config.chapterCompleteXu();
         }
         progress.wallet.addOpen(gained);
+        progress.wallet.record(journey.get(progress.stepIndex).chapter(), "CORRECT", "Trả lời đúng", gained, 0);
         progress.lastResult = new LastResult(progress.questionSeq, true, false, gained);
         if (chapterDone) {
             enterStep(room, player, progress.stepIndex + 1);

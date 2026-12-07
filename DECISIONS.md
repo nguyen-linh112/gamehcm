@@ -61,5 +61,28 @@ Luật chơi đã chốt nằm trong `SPEC.md`. File này ghi những chỗ tự
 - Các màn đặc biệt chỉ hiện "Chặng N", để không đoán được ai đang làm gì. Người bị loại hiện "Đã dừng lượt".
 - Bấm Kết thúc đã chốt quỹ cầu, tố cáo và tiền vận may. Công thức điểm cuối, chia đội và trả nợ làm ở mốc 4.
 
+## Mốc 4
+
+### Lật kết quả
+- Người dẫn lật từng màn; server chỉ nhận đúng màn kế tiếp và chỉ gửi dữ liệu của những màn đã lật.
+- Điện thoại người chơi chỉ có kết quả riêng từ màn Xếp hạng.
+- Bảng Tài lấy Xu công khai chụp **trước** khi chốt cuối ván, để không lộ sớm kết quả quỹ cầu và tố cáo.
+  Các kết quả đó hiện ở màn Mở sổ.
+
+### Tính điểm
+- Xu ròng = Xu công khai + sổ ẩn + chốt cuối ván (quỹ cầu, tố cáo, tiền vận may quay về) − gốc vay − lãi 10%.
+- Hệ số Đức làm tròn 2 chữ số. Xu ròng từ 0 trở xuống thì giữ nguyên, không nhân hệ số.
+- Bằng điểm: xét Đức trung bình, rồi Xu ròng trung bình, rồi thứ tự vào phòng.
+- Mũi tên lên/xuống hạng so với hạng theo Xu công khai trong cùng bảng; đổi từ 3 bậc trở lên thì tô nổi.
+- Đồng đội thấy điểm cá nhân của nhau (để hiểu cách chia), không thấy lịch sử của nhau.
+
+### Nhìn lại
+- Tối đa 10 dòng, xen kẽ việc chưa đẹp và việc đẹp, ưu tiên việc nặng (rút quỹ, phá cam kết, cướp người ít Xu nhất).
+- "Giữ đúng mọi cam kết" cần giữ ít nhất 2 cam kết; "mua gợi ý nhiều" từ 2 lần.
+- "Người ít Xu nhất" tính cả sổ ẩn.
+
+### Thư viện thêm
+- `framer-motion` (đổi chỗ hàng ở bảng xếp hạng) và `canvas-confetti` (pháo giấy), theo đặc tả gốc.
+
 ## Việc cần nhớ cho mốc 6
 - Khi mở ra internet, chỉ cho tạo phòng từ chính laptop (người ngoài vào qua tunnel không được tạo phòng).

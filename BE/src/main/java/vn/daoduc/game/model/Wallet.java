@@ -77,6 +77,10 @@ public class Wallet {
     }
 
     public void record(int chapter, String kind, String text, int xu, int ducChange) {
-        log.add(new LogEntry(chapter, kind, text, xu, ducChange));
+        record(chapter, kind, text, xu, ducChange, null, null);
+    }
+
+    public void record(int chapter, String kind, String text, int xu, int ducChange, String subject, String note) {
+        log.add(new LogEntry(chapter, kind, text, xu, ducChange, subject, note));
     }
 }

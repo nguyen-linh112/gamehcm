@@ -6,7 +6,7 @@ import useRoomSocket from '../hooks/useRoomSocket.js';
 import ConnectionBanner from '../components/ConnectionBanner.jsx';
 import HostLobby from '../components/host/HostLobby.jsx';
 import HostPlaying from '../components/host/HostPlaying.jsx';
-import HostResult from '../components/host/HostResult.jsx';
+import HostFinal from '../components/host/final/HostFinal.jsx';
 
 export default function HostPage() {
   const code = useParams().code.toUpperCase();
@@ -53,7 +53,9 @@ export default function HostPage() {
       {(publicState?.status === 'PLAYING' || publicState?.status === 'PAUSED') && hostState && (
         <HostPlaying room={publicState} game={hostState} send={send} />
       )}
-      {publicState?.status === 'ENDED' && hostState && <HostResult room={publicState} game={hostState} />}
+      {publicState?.status === 'ENDED' && hostState?.finale && (
+        <HostFinal room={publicState} finale={hostState.finale} send={send} />
+      )}
     </main>
   );
 }

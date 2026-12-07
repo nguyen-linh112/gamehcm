@@ -32,14 +32,16 @@ public class ViewMapper {
     private final Journey journey;
     private final GameScheduler clock;
     private final ActionViewBuilder actions;
+    private final FinalViewBuilder finals;
 
     public ViewMapper(GameConfig config, QuestionBank bank, Journey journey, GameScheduler clock,
-                      ActionViewBuilder actions) {
+                      ActionViewBuilder actions, FinalViewBuilder finals) {
         this.config = config;
         this.bank = bank;
         this.journey = journey;
         this.clock = clock;
         this.actions = actions;
+        this.finals = finals;
     }
 
     public PublicStateDto toPublic(Room room) {
@@ -66,7 +68,8 @@ public class ViewMapper {
                 team == null ? null : team.name(),
                 team == null ? null : team.pin(),
                 false,
-                room.getStatus() == RoomStatus.LOBBY ? null : toPlay(room, player));
+                room.getStatus() == RoomStatus.LOBBY ? null : toPlay(room, player),
+                finals.mine(room, player));
     }
 
     private PlayView toPlay(Room room, Player player) {
@@ -84,7 +87,7 @@ public class ViewMapper {
                 bank.chapterCount(),
                 chapter == null ? null : chapter.title(),
                 chapter == null ? null : chapter.intro(),
-                progress.wallet.open(),
+                publicXu(room, player),
                 progress.correctInChapter,
                 config.correctNeeded(),
                 paused ? null : progress.deadline,
@@ -146,14 +149,21 @@ public class ViewMapper {
                 elapsed,
                 room.getStatus() == RoomStatus.PLAYING,
                 room.getStatus() == RoomStatus.LOBBY ? List.of()
-                        : room.getPlayers().values().stream().map(this::toRow).toList(),
+                        : room.getPlayers().values().stream().map(p -> toRow(room, p)).toList(),
                 room.getAnnouncements().stream()
                         .skip(Math.max(0, room.getAnnouncements().size() - 6))
                         .map(a -> new HostStateDto.News(a.seq(), a.text()))
-                        .toList());
+                        .toList(),
+                room.finalResult == null ? null : finals.host(room));
     }
 
-    private HostStateDto.Row toRow(Player player) {
+    /** Sau khi kết thúc vẫn hiện Xu công khai lúc dừng, để không lộ trước kết quả chốt quỹ, tố cáo. */
+    private int publicXu(Room room, Player player) {
+        var result = room.finalResult == null ? null : room.finalResult.player(player.getId());
+        return result == null ? player.getProgress().wallet.open() : result.publicXu();
+    }
+
+    private HostStateDto.Row toRow(Room room, Player player) {
         PlayerProgress progress = player.getProgress();
         Step step = journey.get(progress.stepIndex);
         boolean finished = step.type() == StepType.FINISHED;
@@ -163,7 +173,7 @@ public class ViewMapper {
                 step.type().name(),
                 progress.correctInChapter,
                 config.correctNeeded(),
-                progress.wallet.open(),
+                publicXu(room, player),
                 finished,
                 progress.ejected,
                 config.shop().stream().map(GameConfig.ShopItem::id)
