@@ -358,10 +358,10 @@ ul { list-style: none; margin: 0; padding: 0; }
 .card-back.polishing { background: #e7f4e7; border-color: #2b7a2b; }
 .card-back.raw { background: #f1f1ee; border-color: #8a8a8a; }
 .card-back.cloudy { background: #f3dede; border-color: var(--dark-red); }
-.card-name { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; }
+.card-name { flex: none; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; }
 .card-big { font-size: 1.9em; font-weight: 800; color: var(--red); font-variant-numeric: tabular-nums; }
 .cards.dense { gap: 6px; }
-.cards.dense .card { height: 100px; font-size: clamp(12px, 0.9vw, 17px); }
+.cards.dense .card { height: max(100px, 6.8em); font-size: clamp(12px, 0.9vw, 17px); }
 .cards.dense .card-face { line-height: 1.2; }
 .cards.dense .card-big { font-size: 1.6em; }
 
