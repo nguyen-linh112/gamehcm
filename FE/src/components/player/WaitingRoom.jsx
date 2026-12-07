@@ -1,5 +1,6 @@
 import { App, Button, Popconfirm } from 'antd';
 import { QRCodeSVG } from 'qrcode.react';
+import SoundButton from '../SoundButton.jsx';
 
 export default function WaitingRoom({ code, me, room, onLeave }) {
   const { message } = App.useApp();
@@ -26,6 +27,7 @@ export default function WaitingRoom({ code, me, room, onLeave }) {
           Bạn đã vào phòng <strong>{code}</strong>. Chờ người dẫn bấm Bắt đầu.
         </p>
         <p className="muted">{room.players.length} người trong phòng</p>
+        <SoundButton labelled />
       </section>
 
       {me.teamPin && (

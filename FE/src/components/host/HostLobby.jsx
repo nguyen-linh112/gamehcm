@@ -43,7 +43,8 @@ export default function HostLobby({ room, onStart, onKick }) {
   const enough = room.players.length >= room.minPlayersToStart;
 
   return (
-    <div className="host-lobby">
+    // đông người thì thu nhỏ danh sách; mã QR luôn đứng yên để người vào sau vẫn quét được
+    <div className={room.players.length > 16 ? 'host-lobby crowded' : 'host-lobby'}>
       <aside className="stamp join-panel">
         <QRCodeSVG value={joinUrl} size={320} marginSize={2} className="qr" />
         <p className="room-code" aria-label="Mã phòng">{room.code}</p>

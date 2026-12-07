@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { ArrowDownOutlined, ArrowUpOutlined } from '@ant-design/icons';
 import { columnStyle } from './columns.js';
 import PlayerDetail from './PlayerDetail.jsx';
+import { playSound } from '../../../sound/sound.js';
 
 const SHUFFLE_AFTER_MS = 1500;
 
@@ -60,10 +61,10 @@ export default function RankingStage({ finale, byId }) {
   useEffect(() => {
     const timers = [
       setTimeout(() => setSorted(true), SHUFFLE_AFTER_MS),
-      setTimeout(
-        () => confetti({ particleCount: 220, spread: 110, origin: { y: 0.5 }, disableForReducedMotion: true }),
-        SHUFFLE_AFTER_MS + 1000,
-      ),
+      setTimeout(() => {
+        confetti({ particleCount: 220, spread: 110, origin: { y: 0.5 }, disableForReducedMotion: true });
+        playSound('win');
+      }, SHUFFLE_AFTER_MS + 1000),
     ];
     return () => timers.forEach(clearTimeout);
   }, []);

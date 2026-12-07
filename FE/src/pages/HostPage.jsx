@@ -3,6 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { App, Button, Result, Spin } from 'antd';
 import { clearToken, loadToken } from '../api/session.js';
 import useRoomSocket from '../hooks/useRoomSocket.js';
+import useHostSounds from '../hooks/useHostSounds.js';
+import useWakeLock from '../hooks/useWakeLock.js';
+import SoundButton from '../components/SoundButton.jsx';
 import ConnectionBanner from '../components/ConnectionBanner.jsx';
 import HostLobby from '../components/host/HostLobby.jsx';
 import HostPlaying from '../components/host/HostPlaying.jsx';
@@ -20,6 +23,9 @@ export default function HostPage() {
       setToken(null);
     },
   });
+
+  useHostSounds(publicState, hostState);
+  useWakeLock(Boolean(token));
 
   if (!token) {
     return (
@@ -41,6 +47,7 @@ export default function HostPage() {
   return (
     <main className="page host">
       <ConnectionBanner connected={connected} />
+      <SoundButton className="sound-corner" />
       <h1 className="game-title">Ngọc càng mài càng sáng</h1>
       {!publicState && <Spin size="large" />}
       {publicState?.status === 'LOBBY' && (

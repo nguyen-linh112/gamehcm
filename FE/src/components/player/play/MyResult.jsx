@@ -1,8 +1,11 @@
+import { useEffect } from 'react';
 import HistoryList from '../../HistoryList.jsx';
+import { playSound } from '../../../sound/sound.js';
 import { signed } from '../../format.js';
 
 /** Kết quả riêng của mình, chỉ có sau khi màn chiếu đã lật Đức và xếp hạng. */
 export default function MyResult({ result }) {
+  useEffect(() => playSound('win'), []);
   const debt = result.loan + result.interest;
   const team = result.members.length > 1;
   const rows = [

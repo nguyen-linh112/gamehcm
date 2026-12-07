@@ -8,7 +8,8 @@ Game web cho môn Tư tưởng Hồ Chí Minh, chương VI (đạo đức). Lu�
 - [x] Mốc 3: cam kết, quỹ cầu, cướp/chia sẻ, tố cáo, cứu trợ, cửa hàng, tự kiểm điểm, vận may, tình huống,
   ngân hàng nhà nước, hai sổ Xu, chống rời màn hình
 - [x] Mốc 4: màn kết (lật từng bước), tính điểm cuối, chia đội, xếp hạng, kết quả riêng trên máy người chơi
-- [ ] Mốc 5: hoàn thiện, bot · Mốc 6: đóng gói, Cloudflare Tunnel
+- [x] Mốc 5: bot giả lập, âm thanh và rung, giữ màn hình không tắt, bố cục cho 35 người
+- [ ] Mốc 6: đóng gói, Cloudflare Tunnel
 
 ## Yêu cầu
 JDK 17 trở lên và Node 18 trở lên. Không cần cài Maven (dùng `mvnw` đi kèm).
@@ -42,6 +43,35 @@ hoặc trình duyệt khác.
 ```powershell
 cd BE; .\mvnw.cmd test
 ```
+
+## Bot giả lập
+Cần backend đang chạy (cổng 8090) và đã cài thư viện frontend.
+
+Thử màn chiếu: tạo phòng trên trình duyệt, rồi cho bot vào (thay `ABCDE` bằng mã phòng, số cuối là số bot).
+Sau đó bạn tự bấm **Bắt đầu** và **Kết thúc trò chơi**:
+
+```powershell
+node FE\scripts\bots.mjs ABCDE 34
+```
+
+Kiểm tra nhanh cả ván, không cần mở trình duyệt (khoảng 2 phút, cuối cùng in `ĐẠT` hoặc `KHÔNG ĐẠT`):
+
+```powershell
+node FE\scripts\bots.mjs --auto 35 --fast
+```
+
+Bỏ `--fast` thì bot suy nghĩ 2–10 giây mỗi lượt như người thật. Khoảng 30% bot hay rút quỹ và cướp.
+
+## Âm thanh
+Mặc định **tắt**. Bật bằng nút loa: góc trên bên trái màn chiếu; trên điện thoại ở phòng chờ và thanh trên cùng.
+Mỗi máy tự nhớ lựa chọn. Trên màn chiếu nên bật trước khi bấm Bắt đầu.
+
+## Thử trước buổi học
+- [ ] Mở màn chiếu trên laptop, quét QR bằng 2 điện thoại thật, vào được phòng.
+- [ ] Tải lại trang trên điện thoại giữa câu hỏi: vẫn đúng người, đúng chỗ đang làm.
+- [ ] Tắt mạng điện thoại 10 giây rồi bật lại: hiện "Đang kết nối lại…" rồi tự vào lại.
+- [ ] Thử một điện thoại Android và một iPhone: toàn màn hình, rời trang, quay lại.
+- [ ] Chiếu lên màn thật, bấm F11, ngồi cuối lớp đọc thử.
 
 ## Điều khiển trên màn chiếu
 Phím **P**: tạm dừng / tiếp tục. Nút **Kết thúc trò chơi**: chốt ván (không chơi tiếp được).

@@ -4,6 +4,7 @@ import { App, Button, Result, Spin } from 'antd';
 import { errorMessage, getRole, getRoom } from '../api/http.js';
 import { clearToken, loadToken, saveToken } from '../api/session.js';
 import useRoomSocket from '../hooks/useRoomSocket.js';
+import useWakeLock from '../hooks/useWakeLock.js';
 import ConnectionBanner from '../components/ConnectionBanner.jsx';
 import JoinForm from '../components/player/JoinForm.jsx';
 import WaitingRoom from '../components/player/WaitingRoom.jsx';
@@ -65,6 +66,9 @@ export default function PlayPage() {
       forget();
     }
   }, [privateState, forget, message]);
+
+  // Đang ở trong phòng và ván chưa kết thúc thì không để điện thoại tự tắt màn hình
+  useWakeLock(view.step === 'inRoom' && publicState?.status !== 'ENDED');
 
   const joined = (newToken) => {
     saveToken('player', code, newToken);

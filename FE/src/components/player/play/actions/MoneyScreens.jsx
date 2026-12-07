@@ -22,6 +22,7 @@ export function FundScreen({ data, ms, turn, submit }) {
           Góp vào quỹ: <strong>{contribute} Xu</strong>
         </p>
         <Slider min={0} max={max} step={data.step} value={contribute} onChange={setContribute} disabled={max === 0} />
+        {max === 0 && <p className="muted">Xu của bạn chưa đủ {data.step} để góp.</p>}
       </div>
       {showMore ? (
         <div className="secret">

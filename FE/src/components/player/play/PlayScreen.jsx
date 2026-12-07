@@ -2,6 +2,9 @@ import { useCallback, useEffect } from 'react';
 import { App } from 'antd';
 import useCountdown from '../../../hooks/useCountdown.js';
 import useAntiLeave from '../../../hooks/useAntiLeave.js';
+import useOnChange from '../../../hooks/useOnChange.js';
+import { playSound } from '../../../sound/sound.js';
+import SoundButton from '../../SoundButton.jsx';
 import Rules from './Rules.jsx';
 import ChapterIntro from './ChapterIntro.jsx';
 import QuestionScreen from './QuestionScreen.jsx';
@@ -58,7 +61,19 @@ export default function PlayScreen({ me, status, send }) {
     if (!noticeSeq || status === 'ENDED') return;
     message.info(play.notice.text, 5);
     navigator.vibrate?.(200);
+    playSound('alert');
   }, [noticeSeq]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Tiếng đúng / sai sau mỗi câu
+  useOnChange(play.lastResult?.seq ?? 0, () => playSound(play.lastResult?.correct ? 'correct' : 'wrong'));
+
+  // Tới lượt cướp / chia sẻ: rung nhẹ để người chơi nhìn máy
+  const stealTurn = status === 'PLAYING' && play.step === 'STEAL';
+  useEffect(() => {
+    if (!stealTurn) return;
+    navigator.vibrate?.([100, 80, 100]);
+    playSound('alert');
+  }, [stealTurn]);
 
   const turn = `${play.stepIndex}-${play.step}`;
   const ActionScreen = ACTION_SCREENS[play.step];
@@ -116,6 +131,7 @@ export default function PlayScreen({ me, status, send }) {
             {play.xu} Xu
           </span>
         )}
+        <SoundButton />
       </header>
       {body}
       {status === 'PLAYING' && mustStay && (

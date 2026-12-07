@@ -84,5 +84,16 @@ Luật chơi đã chốt nằm trong `SPEC.md`. File này ghi những chỗ tự
 ### Thư viện thêm
 - `framer-motion` (đổi chỗ hàng ở bảng xếp hạng) và `canvas-confetti` (pháo giấy), theo đặc tả gốc.
 
+## Mốc 5
+- Script bot ở `FE/scripts/bots.mjs`, dùng `sockjs-client` có sẵn (không thêm gói `ws` như đặc tả gốc).
+- Bot trả lời đúng khoảng 70% thay vì đoán bừa: luật mới bắt đúng đủ 3 câu mỗi chặng, đoán bừa thì ván quá lâu.
+- Âm thanh tạo bằng Web Audio, không có file nhạc; mặc định tắt, mỗi máy nhớ riêng.
+- Rung khi có thông báo riêng (bị cướp, được cứu trợ…) và khi tới lượt cướp / chia sẻ. iPhone không hỗ trợ rung.
+- Thêm: giữ màn hình điện thoại và laptop không tự tắt khi đang chơi, vì khóa màn hình bị tính là rời màn chơi.
+  Chỉ chạy trên https hoặc localhost, nên thử qua Wi-Fi nội bộ (http) sẽ không có.
+- Thiếu Xu thì server từ chối và báo "Không đủ Xu", **không** khóa sẵn nút (đặc tả gốc mục 9.7), vì khóa nút theo
+  tổng Xu sẽ làm lộ sổ ẩn. Riêng thanh góp quỹ dựa trên Xu công khai nên khóa được, có ghi lý do.
+- Phòng chờ trên 16 người tự thu nhỏ, mã QR đứng yên. Màn chiếu Full HD xếp bảng 35 người thành 3 cột chữ to.
+
 ## Việc cần nhớ cho mốc 6
 - Khi mở ra internet, chỉ cho tạo phòng từ chính laptop (người ngoài vào qua tunnel không được tạo phòng).
