@@ -1,9 +1,11 @@
 package vn.daoduc.game.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import vn.daoduc.game.dto.ServerInfoResponse;
+import vn.daoduc.game.security.LocalMachine;
 
 import java.net.DatagramSocket;
 import java.net.Inet4Address;
@@ -21,13 +23,21 @@ public class ServerInfoController {
 
     private final String publicUrl;
 
-    public ServerInfoController(@Value("${game.public-url:}") String publicUrl) {
+    private final LocalMachine localMachine;
+
+    public ServerInfoController(@Value("${game.public-url:}") String publicUrl, LocalMachine localMachine) {
         this.publicUrl = publicUrl;
+        this.localMachine = localMachine;
     }
 
     @GetMapping("/api/server-info")
-    public ServerInfoResponse info() throws SocketException {
+    public ServerInfoResponse info(HttpServletRequest request) throws SocketException {
+        boolean canCreateRoom = localMachine.mayCreateRoom(request);
         List<String> addresses = new ArrayList<>();
+        // Địa chỉ mạng nội bộ chỉ màn chiếu cần, không đưa cho người truy cập từ ngoài
+        if (!canCreateRoom) {
+            return new ServerInfoResponse(publicUrl.strip(), addresses, false);
+        }
         for (NetworkInterface card : Collections.list(NetworkInterface.getNetworkInterfaces())) {
             if (!card.isUp() || card.isLoopback() || card.isVirtual()) {
                 continue;
@@ -43,7 +53,7 @@ public class ServerInfoController {
         if (addresses.remove(main)) {
             addresses.add(0, main);
         }
-        return new ServerInfoResponse(publicUrl.strip(), addresses);
+        return new ServerInfoResponse(publicUrl.strip(), addresses, true);
     }
 
     /** Hỏi hệ điều hành sẽ đi ra ngoài bằng địa chỉ nào. UDP connect không gửi gói tin nào. */

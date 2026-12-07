@@ -1,5 +1,7 @@
 package vn.daoduc.game.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,6 +15,8 @@ import vn.daoduc.game.dto.JoinResponse;
 import vn.daoduc.game.dto.RoleResponse;
 import vn.daoduc.game.dto.RoomInfoResponse;
 import vn.daoduc.game.model.Room;
+import vn.daoduc.game.security.LocalMachine;
+import vn.daoduc.game.service.GameException;
 import vn.daoduc.game.service.RoomService;
 
 @RestController
@@ -21,12 +25,19 @@ public class RoomRestController {
 
     private final RoomService roomService;
 
-    public RoomRestController(RoomService roomService) {
+    private final LocalMachine localMachine;
+
+    public RoomRestController(RoomService roomService, LocalMachine localMachine) {
         this.roomService = roomService;
+        this.localMachine = localMachine;
     }
 
     @PostMapping
-    public CreateRoomResponse create() {
+    public CreateRoomResponse create(HttpServletRequest request) {
+        if (!localMachine.mayCreateRoom(request)) {
+            throw new GameException(HttpStatus.FORBIDDEN,
+                    "Chỉ tạo phòng được trên laptop chạy game, mở bằng địa chỉ http://localhost.");
+        }
         return roomService.createRoom();
     }
 

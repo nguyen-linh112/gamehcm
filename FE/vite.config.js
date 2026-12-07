@@ -9,8 +9,9 @@ export default defineConfig({
     port: 5180,
     host: true,
     proxy: {
-      '/api': 'http://localhost:8090',
-      '/ws': { target: 'http://localhost:8090', ws: true },
+      // xfwd: cho backend biết địa chỉ thật của máy đang truy cập (chỉ laptop này được tạo phòng)
+      '/api': { target: 'http://localhost:8090', changeOrigin: true, xfwd: true },
+      '/ws': { target: 'http://localhost:8090', ws: true, xfwd: true },
     },
   },
 });

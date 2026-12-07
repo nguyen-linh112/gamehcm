@@ -10,3 +10,6 @@ BE/src/main/resources/static/
 .idea/
 .vscode/
 *.iml
+
+# Công cụ tải về (cloudflared)
+tools/

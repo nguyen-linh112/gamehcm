@@ -1,6 +1,10 @@
 server:
   port: 8090
   address: 0.0.0.0
+  # Nén file giao diện cho điện thoại dùng 4G tải nhanh hơn
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,text/javascript,application/javascript,application/json
 
 spring:
   application:
@@ -9,5 +13,7 @@ spring:
 game:
   # Link công khai (Cloudflare Tunnel). Để trống khi chỉ chạy trong mạng nội bộ.
   public-url: ""
+  # true = chỉ chính laptop này (mở bằng localhost) mới tạo được phòng
+  create-room-local-only: true
   # true = bật trang kiểm thử có hiện Đức (dùng từ mốc 3). Luôn để false khi chơi thật.
   debug: false

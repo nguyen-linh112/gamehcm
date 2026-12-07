@@ -95,5 +95,14 @@ Luật chơi đã chốt nằm trong `SPEC.md`. File này ghi những chỗ tự
   tổng Xu sẽ làm lộ sổ ẩn. Riêng thanh góp quỹ dựa trên Xu công khai nên khóa được, có ghi lý do.
 - Phòng chờ trên 16 người tự thu nhỏ, mã QR đứng yên. Màn chiếu Full HD xếp bảng 35 người thành 3 cột chữ to.
 
-## Việc cần nhớ cho mốc 6
-- Khi mở ra internet, chỉ cho tạo phòng từ chính laptop (người ngoài vào qua tunnel không được tạo phòng).
+## Mốc 6
+- Một file `BE/target/dao-duc-game.jar`, cổng 8090 (đặc tả gốc ghi 8080). Bản build giao diện chép vào
+  `BE/src/main/resources/static/` (không đưa lên git).
+- Đường dẫn không phải `/api`, `/ws` và không phải tên file đều trả `index.html`.
+- **Chỉ laptop chạy game tạo được phòng:** phải kết nối từ loopback, và mọi địa chỉ trong `X-Forwarded-For`,
+  `Cf-Connecting-Ip` cũng là loopback. Mở bằng địa chỉ mạng nội bộ của chính laptop cũng bị từ chối; dùng
+  `localhost`. Tắt được bằng `game.create-room-local-only`.
+- Người truy cập từ ngoài không nhận được danh sách địa chỉ mạng nội bộ và không thấy thẻ "Tạo phòng".
+- Dùng "quick tunnel" của Cloudflare (không cần tài khoản). `cloudflared.exe` nằm trong `tools/`, không đưa lên git;
+  script chỉ chạy khi chữ ký số là của Cloudflare.
+- Bật nén gzip và cho trình duyệt nhớ lâu các file trong `assets/`.

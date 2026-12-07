@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { App, Button, Input } from 'antd';
-import { createRoom, errorMessage, getRoom } from '../api/http.js';
+import { createRoom, errorMessage, getRoom, getServerInfo } from '../api/http.js';
 import { saveToken } from '../api/session.js';
 
 export default function Home() {
@@ -9,6 +9,14 @@ export default function Home() {
   const { message } = App.useApp();
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(null);
+  const [canCreate, setCanCreate] = useState(false);
+
+  // Người vào từ máy khác chỉ thấy ô "Vào chơi". Server vẫn tự chặn, đây chỉ là ẩn cho gọn.
+  useEffect(() => {
+    getServerInfo()
+      .then((info) => setCanCreate(info.canCreateRoom))
+      .catch(() => setCanCreate(true));
+  }, []);
 
   const handleCreate = async () => {
     setBusy('create');
@@ -65,13 +73,15 @@ export default function Home() {
             </Button>
           </form>
         </section>
-        <section className="stamp">
-          <h2>Màn chiếu</h2>
-          <p>Dành cho người dẫn: tạo phòng và chiếu lên cho cả lớp.</p>
-          <Button size="large" onClick={handleCreate} loading={busy === 'create'} block>
-            Tạo phòng
-          </Button>
-        </section>
+        {canCreate && (
+          <section className="stamp">
+            <h2>Màn chiếu</h2>
+            <p>Dành cho người dẫn: tạo phòng và chiếu lên cho cả lớp.</p>
+            <Button size="large" onClick={handleCreate} loading={busy === 'create'} block>
+              Tạo phòng
+            </Button>
+          </section>
+        )}
       </div>
     </main>
   );
